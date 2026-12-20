@@ -91,6 +91,8 @@ describe("graderBootstrapScript", () => {
     const script = graderBootstrapScript();
     expect(script).toContain("python -m evaluator worker");
     expect(script).toContain("docker build");
+    expect(script).toContain("BOOTSTRAP_FAILED worker; exit 1");
+    expect(script).toContain('BOOTSTRAP_FAILED IMPORT_FAILED rc=$rc"; exit "$rc"');
     expect(script).not.toContain("service-key");
   });
 });

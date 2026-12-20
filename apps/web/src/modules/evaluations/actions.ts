@@ -32,7 +32,10 @@ const MODEL_KINDS = new Set(["agent", "multi_agent", "byo"]);
 function scheduleGraderLaunch(): void {
   after(async () => {
     try {
-      await launchGraderSandbox("enqueue");
+      const result = await launchGraderSandbox("enqueue");
+      if (!result.launched) {
+        console.error("Grader launch failed. Evaluation remains queued for retry.");
+      }
     } catch (launchError) {
       console.error("grader launch failed", launchError);
     }

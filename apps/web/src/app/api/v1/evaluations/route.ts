@@ -123,7 +123,10 @@ export async function POST(request: Request): Promise<Response> {
   // GitHub Actions worker and the daily cron remain as fallbacks.
   after(async () => {
     try {
-      await launchGraderSandbox("enqueue");
+      const result = await launchGraderSandbox("enqueue");
+      if (!result.launched) {
+        console.error("Grader launch failed. Evaluation remains queued for retry.");
+      }
     } catch (launchError) {
       console.error("grader launch failed", launchError);
     }
