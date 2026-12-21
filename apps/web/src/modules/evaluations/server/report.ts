@@ -1,3 +1,4 @@
+import { auditRewards } from "@/modules/evaluations/integrity";
 import { mean, type Json } from "@agentforge/contracts";
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -45,6 +46,7 @@ export type EvaluationJsonReport = {
   readonly artifactHash: string | null;
   readonly validatorVersion: string | null;
   readonly ruleset: string | null;
+  readonly integrity: ReturnType<typeof auditRewards>;
   readonly scores: {
     readonly passAt1: number | null;
     readonly passAtK: number | null;
@@ -219,6 +221,7 @@ export async function buildEvaluationJsonReport(
     artifactHash: artifact?.content_hash ?? null,
     validatorVersion: null,
     ruleset: typeof config?.rewardRecipe === "string" ? config.rewardRecipe : null,
+    integrity: auditRewards(trials),
     scores: {
       passAt1: numberOrNull(payload?.passAt1) ?? run.passAt1,
       passAtK: numberOrNull(payload?.passAtK),

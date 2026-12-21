@@ -34,6 +34,7 @@ export default async function EvaluationRunPage({
   }
   const trials = await listTrialsForRun(run.id);
   const report = await buildEvaluationJsonReport(organization.id, runId);
+  const audit = report?.integrity;
   const canCancel =
     canManageProjects(organization.role) && (run.status === "queued" || run.status === "running");
 
@@ -124,6 +125,55 @@ export default async function EvaluationRunPage({
           </Button>
         </form>
       ) : null}
+
+      {audit && (
+        <section
+          className="border-border space-y-3 rounded-xl border p-5"
+          aria-label="Reward integrity"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-semibold">Reward integrity</h2>
+            <Link href="/reward-lab" className="text-sm underline underline-offset-4">
+              Explore reward trade-offs
+            </Link>
+          </div>
+          {audit.scored ? (
+            <>
+              <p className="text-sm">
+                {audit.high} of {audit.scored} scored attempts reached {audit.threshold} reward.{" "}
+                {audit.excluded} excluded.
+              </p>
+              {audit.highRateWilson95 && (
+                <p className="text-muted-foreground text-sm">
+                  95% Wilson interval for the high-score rate:{" "}
+                  {(100 * audit.highRateWilson95.low).toFixed(1)}% to{" "}
+                  {(100 * audit.highRateWilson95.high).toFixed(1)}%. Assumes independent attempts.
+                </p>
+              )}
+              <p className="text-sm">
+                {audit.supported} high scores passed all four checks. {audit.incomplete} had missing
+                evidence. {audit.flags.length} had a recorded check below 1. These last two counts
+                can overlap.
+              </p>
+              {audit.flags.map((f) => (
+                <p key={f.attempt} className="text-sm font-medium">
+                  Review attempt {f.attempt} · {f.reward.toFixed(3)} reward ·{" "}
+                  {f.belowTarget.join(", ")}
+                </p>
+              ))}
+              <p className="text-muted-foreground text-xs">
+                Checks cover critical tests, regressions, API contract and service health. A
+                mismatch can reflect partial credit. Inspect the trajectory before drawing
+                conclusions.
+              </p>
+            </>
+          ) : (
+            <p className="text-muted-foreground text-sm">
+              No completed trials with valid rewards. Integrity cannot be assessed.
+            </p>
+          )}
+        </section>
+      )}
 
       <OpenReviewForm organizationSlug={organization.slug} evaluationRunId={run.id} />
 

@@ -45,6 +45,9 @@ export function SiteChrome({
             AgentForge
           </Link>
           <nav aria-label="Site" className="flex flex-wrap items-center justify-end gap-3 sm:gap-4">
+            <Link href="/reward-lab" className={headerLinkClass}>
+              Reward lab
+            </Link>
             <Link href="/docs" className={headerLinkClass}>
               Docs
             </Link>
