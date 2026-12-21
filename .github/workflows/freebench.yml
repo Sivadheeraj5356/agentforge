@@ -1,9 +1,11 @@
 name: Free model benchmark
 on:
   workflow_dispatch:
-  push:
-    branches: [feat/free-model-benchmark]
-    paths: ['services/evaluator/freebench/**', '.github/workflows/freebench.yml']
+    inputs:
+      seed:
+        type: string
+        required: false
+        description: Optional numeric seed to repeat a previous task set
 permissions:
   contents: read
 jobs:
@@ -25,7 +27,7 @@ jobs:
           bun-version: 1.3.14
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
       - name: Prepare CPU inference and offline grader
         run: |
           docker run -d --name local-model -p 127.0.0.1:11434:11434 ollama/ollama@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
@@ -38,6 +40,7 @@ jobs:
         env:
           PYTHONPATH: services/evaluator/src
           AGENTFORGE_EVAL_IMAGE: python:3.12-slim
+          BENCHMARK_SEED: ${{ inputs.seed }}
           SHELLCODE_ENTRY: client/bench.ts
         run: python services/evaluator/freebench/run.py
       - uses: actions/upload-artifact@v4

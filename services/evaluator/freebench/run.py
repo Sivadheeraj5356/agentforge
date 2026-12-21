@@ -34,7 +34,10 @@ def instances(r):
 
 
 def main():
-    seed = secrets.randbits(48)
+    raw = os.environ.get("BENCHMARK_SEED", "")
+    seed = int(raw) if raw else secrets.randbits(48)
+    if not 0 <= seed < 2**48:
+        raise ValueError("Expected an unsigned 48-bit seed")
     r = random.Random(seed)
     results = []
     agent = Path(os.environ["SHELLCODE_ENTRY"]).resolve()

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { simulate, tasks, type Task } from "@/modules/evaluations/reward-lab";
 
@@ -48,6 +49,9 @@ export default function RewardLab() {
         Can a policy earn a better score while getting worse at the task? Change the incentive and
         compare familiar examples with cases the optimizer never sees.
       </p>
+      <Link href="/shellcode-benchmark" className="mt-4 inline-block text-sm underline">
+        View the Shellcode × Qwen benchmark →
+      </Link>
       <div className="my-7 flex flex-wrap gap-2">
         {(Object.keys(tasks) as Task[]).map((k) => (
           <button

@@ -1,0 +1,86 @@
+{
+  "seed": 53046965342708,
+  "results": [
+    {
+      "task": "overage",
+      "seconds": 2.63,
+      "usage": {
+        "prompt": 98,
+        "completion": 17
+      },
+      "model": "qwen2.5-coder:1.5b",
+      "oracle": 1.0,
+      "nop": 0.0,
+      "byo": 0.0,
+      "passed": 2
+    },
+    {
+      "task": "packing",
+      "seconds": 1.2,
+      "usage": {
+        "prompt": 98,
+        "completion": 16
+      },
+      "model": "qwen2.5-coder:1.5b",
+      "oracle": 1.0,
+      "nop": 0.0,
+      "byo": 0.0,
+      "passed": 0
+    },
+    {
+      "task": "clamp",
+      "seconds": 1.33,
+      "usage": {
+        "prompt": 103,
+        "completion": 18
+      },
+      "model": "qwen2.5-coder:1.5b",
+      "oracle": 1.0,
+      "nop": 0.0,
+      "byo": 1.0,
+      "passed": 100
+    },
+    {
+      "task": "rebate",
+      "seconds": 1.36,
+      "usage": {
+        "prompt": 110,
+        "completion": 18
+      },
+      "model": "qwen2.5-coder:1.5b",
+      "oracle": 1.0,
+      "nop": 0.0,
+      "byo": 0.0,
+      "passed": 89
+    },
+    {
+      "task": "clock",
+      "seconds": 0.95,
+      "usage": {
+        "prompt": 108,
+        "completion": 11
+      },
+      "model": "qwen2.5-coder:1.5b",
+      "oracle": 1.0,
+      "nop": 0.0,
+      "byo": 1.0,
+      "passed": 100
+    },
+    {
+      "task": "tiers",
+      "seconds": 1.12,
+      "usage": {
+        "prompt": 108,
+        "completion": 14
+      },
+      "model": "qwen2.5-coder:1.5b",
+      "oracle": 1.0,
+      "nop": 0.0,
+      "byo": 0.0,
+      "passed": 4
+    }
+  ],
+  "run": "50783387367",
+  "modelId": "d7372fd82851",
+  "shellcode": "532b2a24bda913bce55985376f47ed3266204da1"
+}
