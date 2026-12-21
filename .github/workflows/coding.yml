@@ -14,8 +14,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {suite: "aider/aider-polyglot@1", task: polyglot_python_pig-latin}
-          - {suite: "swe-bench/swe-bench-verified@2", task: matplotlib__matplotlib-14623}
+          - {suite: "terminal-bench/terminal-bench@6", task: react-lead-form}
+          - {suite: "terminal-bench/terminal-bench-2@1", task: chess-best-move}
     steps:
       - uses: actions/checkout@v4
         with:

@@ -74,7 +74,7 @@ def main():
             if mode == "repair":
                 from reward import score
                 first = (visible/"solution.py").read_text()
-                # Public probes occupy a separate domain. Never reuse hidden cases.
+                # Public probes use inputs outside the hidden range. Never reuse hidden cases.
                 probes = [(x,y,reference(x,y)) for x,y in
                           [(201,0),(0,201),(201,201),(205,207),(208,205),(219,1),
                            (1,223),(17,207),(3,201),(10,202),(223,220),(40,240)]]

@@ -19,7 +19,7 @@ jobs:
       fail-fast: false
       max-parallel: 3
       matrix:
-        task: ${{ fromJSON(inputs.cohort == 'pilot' && '[53,54,71]' || '[74,76,77,84,89,100,102]') }}
+        task: ${{ fromJSON(inputs.cohort == 'extension' && '[74,76,77,84,89,100,102]' || '[53,54,71]') }}
     steps:
       - uses: actions/checkout@v4
         with:

@@ -54,3 +54,17 @@ def test_harbor_private_and_public_boundaries(tmp_path):
     args.private = tmp_path
     args.sample = False
     assert "file_agent:ShellcodeFileAgent" in worker.command(args)
+
+
+def test_repair_statistics_reject_mismatched_grades():
+    paired = module("freebench/paired").paired
+    base = dict(oracle=1, nop=0, accepted=True, retries=1)
+    report = dict(seed=42, mode="repair", results=[
+        dict(base, task="a", first_passed=40, passed=100, byo=1),
+        dict(base, task="b", first_passed=50, passed=30, byo=0)])
+    summary = paired(report)
+    assert summary["mean_change_pp"] == 20
+    assert summary["changes"] == {"improved":1,"regressed":1}
+    report["results"][0]["accepted"] = False
+    with pytest.raises(ValueError):
+        paired(report)

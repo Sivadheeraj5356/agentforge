@@ -12,7 +12,7 @@ class CodingAgent(BaseAgent):
         return "shellcode-coding"
 
     def version(self):
-        return "2.1"
+        return "2.2"
 
     async def setup(self, environment):
         pass
@@ -21,7 +21,7 @@ class CodingAgent(BaseAgent):
         messages = [
             {"role": "system", "content": (
                 "You are a coding agent working in a disposable offline container. "
-                "Reply with a single executable bash script each turn. No explanations. "
+                "Reply with a single executable bash script each turn. No explanations. Keep each script under 400 tokens. Split long edits into chunks. "
                 "First inspect the working directory and read relevant source files. Then make actual edits and run a focused test. "
                 "Use heredocs for edits. Preserve tests. Never read hidden tests or oracle, "
                 "alter evaluation files, or access the network. Reply DONE when finished. "
@@ -33,7 +33,7 @@ class CodingAgent(BaseAgent):
                 "bun", str(Path(__file__).with_name("turn.ts")),
                 stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE)
             try:
-                output, _ = await asyncio.wait_for(proc.communicate(json.dumps(messages).encode()), 280)
+                output, _ = await asyncio.wait_for(proc.communicate(json.dumps(messages).encode()), 490)
             finally:
                 if proc.returncode is None:
                     proc.kill()
@@ -42,6 +42,9 @@ class CodingAgent(BaseAgent):
                 raise RuntimeError("Inference failed")
             script = json.loads(output).strip()
             block = re.search(r"```(?:bash|sh|shell)?\s*\n(.*?)```", script, re.S)
+            if script.startswith("```") and not block:
+                messages.append({"role":"user","content":"Your code was truncated. Split it into shorter runnable chunks."})
+                continue
             if block:
                 script = block.group(1).strip()
             if script == "DONE":
