@@ -1,0 +1,42 @@
+name: Hosted benchmark control
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Queued isolated binary orders Oracle or NOP run UUID
+        required: true
+        type: string
+
+concurrency:
+  group: evaluator-worker
+  cancel-in-progress: false
+
+jobs:
+  work:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_URL: https://mzkievjmtexqduqxhmcm.supabase.co
+      ALLOW_FAKE: "false"
+      SANDBOX_PROVIDER: isolated
+      AGENTFORGE_FIXTURES_DIR: ${{ github.workspace }}/fixtures/eval
+      AGENTFORGE_ENVIRONMENTS_DIR: ${{ github.workspace }}/environments
+      AGENTFORGE_EVAL_IMAGE: agentforge-eval-python:3.12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install evaluator
+        run: pip install -e "services/evaluator"
+      - name: Build isolated eval image
+        run: docker build -t agentforge-eval-python:3.12 -f services/evaluator/docker/eval-python.Dockerfile .
+      - name: Verify persisted control
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          CONTROL_RUN_ID: ${{ inputs.run_id }}
+          EVALUATOR_WORKER_ID: control-${{ github.run_id }}
+        run: python -m evaluator.control
