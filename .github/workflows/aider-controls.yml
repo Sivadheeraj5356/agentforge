@@ -1,9 +1,6 @@
 name: Aider paired controls
 on:
   workflow_dispatch:
-  push:
-    branches: [research/shellcode-harbor]
-    paths: [".github/workflows/aider-controls.yml"]
 permissions:
   contents: read
 jobs:

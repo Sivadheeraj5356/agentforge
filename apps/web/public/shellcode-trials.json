@@ -49,7 +49,7 @@
       "run": 50840409342,
       "job": 156910800810,
       "task": "chess-best-move",
-      "status": "in_progress",
+      "status": "AgentTimeoutError",
       "turns": null,
       "reward": null
     },
@@ -94,9 +94,9 @@
       "run": 50840673219,
       "job": 156911703563,
       "task": "Terminus #71",
-      "status": "in_progress",
-      "turns": null,
-      "reward": null
+      "status": "success",
+      "turns": 8,
+      "reward": 0.0
     },
     {
       "agent": "Shell 2.0",
@@ -112,7 +112,7 @@
       "run": 50841501850,
       "job": 156914602426,
       "task": "Terminus #102",
-      "status": "queued",
+      "status": "AgentTimeoutError",
       "turns": null,
       "reward": null
     },
@@ -130,18 +130,18 @@
       "run": 50841501850,
       "job": 156914602861,
       "task": "Terminus #100",
-      "status": "queued",
-      "turns": null,
-      "reward": null
+      "status": "success",
+      "turns": 1,
+      "reward": 0.0
     },
     {
       "agent": "Shell 2.0",
       "run": 50841501850,
       "job": 156914602887,
       "task": "Terminus #84",
-      "status": "in_progress",
-      "turns": null,
-      "reward": null
+      "status": "success",
+      "turns": 8,
+      "reward": 0.0
     },
     {
       "agent": "Shell 2.0",
@@ -157,43 +157,43 @@
       "run": 50841501850,
       "job": 156914603007,
       "task": "Terminus #77",
-      "status": "in_progress",
-      "turns": null,
-      "reward": null
+      "status": "success",
+      "turns": 8,
+      "reward": 0.0
     },
     {
       "agent": "Shell 2.0",
       "run": 50841501850,
       "job": 156914603078,
       "task": "Terminus #89",
-      "status": "in_progress",
-      "turns": null,
-      "reward": null
+      "status": "success",
+      "turns": 8,
+      "reward": 0.0
     },
     {
       "agent": "Shell 2.1",
       "run": 50841772122,
       "job": 156915533007,
       "task": "matplotlib__matplotlib-14623",
-      "status": "in_progress",
-      "turns": null,
-      "reward": null
+      "status": "success",
+      "turns": 8,
+      "reward": 0.0
     },
     {
       "agent": "Shell 2.1",
       "run": 50841772122,
       "job": 156915533657,
       "task": "polyglot_python_pig-latin",
-      "status": "in_progress",
-      "turns": null,
-      "reward": null
+      "status": "success",
+      "turns": 3,
+      "reward": 0.0
     },
     {
       "agent": "Shell 2.2",
       "run": 50842220434,
       "job": 156917095464,
       "task": "react-lead-form",
-      "status": "in_progress",
+      "status": "operation timed out",
       "turns": null,
       "reward": null
     },
@@ -202,7 +202,7 @@
       "run": 50842220434,
       "job": 156917096255,
       "task": "chess-best-move",
-      "status": "in_progress",
+      "status": "AgentTimeoutError",
       "turns": null,
       "reward": null
     },
@@ -211,16 +211,16 @@
       "run": 50842220276,
       "job": 156917095479,
       "task": "Terminus #54",
-      "status": "in_progress",
-      "turns": null,
-      "reward": null
+      "status": "success",
+      "turns": 8,
+      "reward": 0.0
     },
     {
       "agent": "Shell 2.2",
       "run": 50842220276,
       "job": 156917095949,
       "task": "Terminus #53",
-      "status": "in_progress",
+      "status": "AgentTimeoutError",
       "turns": null,
       "reward": null
     },
@@ -229,7 +229,7 @@
       "run": 50842220276,
       "job": 156917096188,
       "task": "Terminus #71",
-      "status": "in_progress",
+      "status": "operation timed out",
       "turns": null,
       "reward": null
     },
@@ -238,8 +238,8 @@
       "run": 50843107238,
       "job": 156920188116,
       "task": "polyglot_python_pig-latin",
-      "status": "in_progress",
-      "turns": null,
+      "status": "Invalid example parsing",
+      "turns": 2,
       "reward": null
     },
     {
@@ -247,18 +247,36 @@
       "run": 50843107238,
       "job": 156920188692,
       "task": "polyglot_python_bowling",
-      "status": "in_progress",
-      "turns": null,
-      "reward": null
+      "status": "success",
+      "turns": 1,
+      "reward": 0.0
     },
     {
       "agent": "Source-first",
       "run": 50843107238,
       "job": 156920188752,
       "task": "polyglot_python_dominoes",
-      "status": "in_progress",
-      "turns": null,
-      "reward": null
+      "status": "success",
+      "turns": 1,
+      "reward": 0.0
+    },
+    {
+      "agent": "Source-first v2",
+      "run": 50844268432,
+      "job": 156924237703,
+      "task": "polyglot_python_pig-latin",
+      "status": "success",
+      "turns": 1,
+      "reward": 0.0
+    },
+    {
+      "agent": "Composition retry",
+      "run": 50845465511,
+      "job": 156928411908,
+      "task": "polyglot_python_pig-latin",
+      "status": "success",
+      "turns": 1,
+      "reward": 0.0
     }
   ]
 }

@@ -19,6 +19,16 @@ function totals(rows: (typeof runs)[number]["results"]) {
 }
 
 export default function OpenBenchmarks() {
+  const [scope, setScope] = useState("All");
+  const trials = evidence.trials.filter(
+    (t) =>
+      scope === "All" ||
+      (scope === "Terminus" ? t.task.startsWith("Terminus #") : !t.task.startsWith("Terminus #")),
+  );
+  const graded = trials.filter((t) => typeof t.reward === "number");
+  const attempted = new Set(trials.map((t) => t.task)).size;
+  const gradedTasks = new Set(graded.map((t) => t.task)).size;
+  const solved = new Set(graded.filter((t) => t.reward === 1).map((t) => t.task)).size;
   const [suite, setSuite] = useState("terminal-2");
   const [agent, setAgent] = useState(models[0] ?? "oracle");
   const [all, setAll] = useState(false);
@@ -273,7 +283,7 @@ export default function OpenBenchmarks() {
             <p className="text-muted-foreground mt-2 text-sm">
               Exploratory 95% interval for the change in check pass rate, resampling task templates
               within this batch: {r.exploratory_task_bootstrap_95_pp.join(" to ")} percentage
-              points. The two attempts have different inference budgets.
+              points. The repair arm has an extra inference budget.
             </p>
           </article>
         ))}
@@ -284,6 +294,31 @@ export default function OpenBenchmarks() {
           Selected public samples with Qwen2.5-Coder 7B. Each row links to a separate attempt. A
           zero means the verifier awarded no credit. A dash means no valid score was returned. These
           small samples cannot estimate whole-suite performance.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {["All", "Terminus", "Mainstream"].map((label) => (
+            <button
+              type="button"
+              className="border-border aria-pressed:bg-muted rounded-lg border px-3 py-2 text-sm"
+              aria-pressed={scope === label}
+              key={label}
+              onClick={() => setScope(label)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <p aria-live="polite" className="font-medium">
+          {attempted} distinct tasks attempted · {gradedTasks} graded · {solved} solved at least
+          once
+        </p>
+        <p className="text-muted-foreground text-sm">
+          The Terminus pilot attempted 10 of 448 tasks. Its identifiers are zero-based positions in
+          the pinned catalog. Pig Latin was used to tune the adapter. The original Python adapter
+          parsed examples incorrectly on that task. Its affected result is excluded.{" "}
+          <a className="underline" href={repo + "/actions/runs/50846945509"}>
+            Inspect Aider reference and unchanged controls ↗
+          </a>
         </p>
         <div className="flex flex-wrap gap-4 text-sm">
           <a
@@ -307,7 +342,7 @@ export default function OpenBenchmarks() {
               </tr>
             </thead>
             <tbody>
-              {evidence.trials.map((t) => (
+              {trials.map((t) => (
                 <tr key={t.job} className="border-border border-b">
                   <td className="py-3 pr-3">
                     <a
