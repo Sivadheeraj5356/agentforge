@@ -63,3 +63,13 @@ def test_taxonomy_is_deterministic() -> None:
     )
     assert apply_recipe("binary", {"critical_tests": 1.0}) == 1.0
     assert apply_recipe("staged", {"critical_tests": 1.0, "service_health": 1.0, "api_contract": 1.0, "diff_quality": 1.0}) == 1.0
+
+
+def test_binary_rejects_conflicting_evidence():
+    checks = ("critical_tests", "regression_tests", "api_contract", "service_health", "diff_quality")
+    perfect = dict.fromkeys(checks, 1.0)
+    assert apply_recipe("binary", perfect) == 1
+    assert apply_recipe("binary", {"service_health": 1.0}) == 0
+    for key in checks:
+        for invalid in [0, 0.99, 1.1, float("nan"), float("inf")]:
+            assert apply_recipe("binary", {**perfect, key: invalid}) == 0

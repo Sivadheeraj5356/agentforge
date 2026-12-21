@@ -433,3 +433,20 @@ def test_shellcode_byo_offline():
     assert '"agent":"shellcode-sql-v1"' in trial.log, trial.log[:500]
     assert trial.reward == 1.0
     assert not trial.grader_tampered
+
+
+@pytest.mark.skipif(_SKIP_ISOLATED, reason="docker required")
+def test_missing_healthcheck_requires_repair_for_binary_credit():
+    from evaluator.sandbox.isolated import IsolatedSandbox
+
+    sandbox = IsolatedSandbox(
+        str(_FIXTURES), byo_cmd="/usr/local/bin/bun /opt/shellcode/agent.ts"
+    )
+    for kind, expected in (("nop", 0), ("byo", 0), ("oracle", 1)):
+        trial = sandbox.run_trial(
+            task_key="healthcheck-missing", agent_kind=kind, recipe="binary", timeout_seconds=60
+        )
+        assert trial.metrics["binary_gate_version"] == 2
+        assert trial.metrics["critical_tests"] == 1
+        assert trial.metrics["service_health"] == expected
+        assert trial.reward == expected

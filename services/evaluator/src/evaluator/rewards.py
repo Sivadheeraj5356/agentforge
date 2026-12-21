@@ -74,7 +74,13 @@ def apply_recipe(
     stages: list[dict[str, object]] | tuple[dict[str, object], ...] | None = None,
 ) -> float:
     if recipe == "binary":
-        return binary_reward(float(metrics.get("critical_tests", 0)) >= 1.0)
+        # Critical evidence is mandatory. Some graders do not implement every
+        # secondary check, but a reported failure must never earn a full pass.
+        checks = ("regression_tests", "api_contract", "service_health", "diff_quality")
+        return binary_reward(
+            metrics.get("critical_tests") == 1.0
+            and all(metrics[key] == 1.0 for key in checks if key in metrics)
+        )
     if recipe == "continuous":
         return continuous_outcome_reward(metrics)
     if recipe == "hybrid":

@@ -260,6 +260,8 @@ class IsolatedSandbox:
             metrics.update(extras)
         else:
             reward = apply_recipe(recipe, metrics)
+        if recipe == "binary":
+            metrics["binary_gate_version"] = 2.0
         metrics["reward"] = reward
         install_log = "" if install is None else _stream(install.stdout) + _stream(install.stderr)
         return TrialOutcome(
