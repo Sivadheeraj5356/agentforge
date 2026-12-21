@@ -1,6 +1,11 @@
 name: Terminus public data trials
 on:
   workflow_dispatch:
+    inputs:
+      cohort:
+        type: choice
+        options: [pilot, extension]
+        default: pilot
   push:
     branches: [research/shellcode-harbor]
     paths: [".github/workflows/terminus-public.yml"]
@@ -12,8 +17,9 @@ jobs:
     timeout-minutes: 30
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
-        task: [53, 54, 71]
+        task: ${{ fromJSON(inputs.cohort == 'pilot' && '[53,54,71]' || '[74,76,77,84,89,100,102]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,15 +43,19 @@ jobs:
         run: |
           cd catalog-source
           python - <<'PY'
-          import subprocess,json,os,re
+          import subprocess,json,os,re,tomllib
           from pathlib import Path
           index=int(os.environ["TASK"])
-          assert index in (53,54,71)
+          assert index in (53,54,71,74,76,77,84,89,100,102)
           record=json.loads(Path("catalog/tasks.jsonl").read_text().splitlines()[index])
-          assert record["category"]=="data-processing" and not record["allow_internet"]
+          assert record["category"] in ("data-processing","debugging") and not record["allow_internet"]
           assert re.fullmatch("[a-zA-Z0-9_-]+",record["id"])
           path="tasks/latest/"+record["id"]
           subprocess.run(["git","sparse-checkout","add",path],check=True)
+          settings=tomllib.loads((Path(path)/"task.toml").read_text())["environment"]
+          assert settings["allow_internet"] is False and not settings.get("docker_flags")
+          assert not settings.get("privileged") and not settings.get("mounts")
+          assert not (Path(path)/"environment/docker-compose.yaml").exists()
           Path(path).rename("/tmp/reviewed-task")
           PY
       - uses: oven-sh/setup-bun@v2
