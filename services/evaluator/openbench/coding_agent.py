@@ -12,7 +12,7 @@ class CodingAgent(BaseAgent):
         return "shellcode-coding"
 
     def version(self):
-        return "2.0"
+        return "2.1"
 
     async def setup(self, environment):
         pass
@@ -22,10 +22,10 @@ class CodingAgent(BaseAgent):
             {"role": "system", "content": (
                 "You are a coding agent working in a disposable offline container. "
                 "Reply with a single executable bash script each turn. No explanations. "
-                "Inspect relevant files briefly, implement the solution, then test it. "
+                "First inspect the working directory and read relevant source files. Then make actual edits and run a focused test. "
                 "Use heredocs for edits. Preserve tests. Never read hidden tests or oracle, "
                 "alter evaluation files, or access the network. Reply DONE when finished. "
-                "You have 8 turns, aim to implement by turn 4.")},
+                "You have 8 turns. Implement by turn 4. Confirm files changed and run focused tests before DONE. Avoid broad recursive scans.")},
             {"role": "user", "content": instruction[:11500]},
         ]
         for step in range(8):
@@ -45,11 +45,26 @@ class CodingAgent(BaseAgent):
             if block:
                 script = block.group(1).strip()
             if script == "DONE":
-                break
+                if step >= 3:
+                    break
+                messages.extend([{"role":"assistant","content":"DONE"},
+                                 {"role":"user","content":"Verify the actual edits and run a focused local check. Supply executable shell commands."}])
+                continue
             if not script or len(script) > 8000:
                 raise ValueError("Missing or oversized action")
-            result = await environment.exec(command=script, timeout_sec=40)
-            feedback = f"Exit {result.return_code}. Turns left {7-step}.\n" + ((result.stdout or "") + (result.stderr or ""))[:2400]
+            try:
+                result = await environment.exec(command=script, timeout_sec=120)
+                status = result.return_code
+                text = (result.stdout or "") + (result.stderr or "")
+                if len(text) > 2600:
+                    text = text[:1400] + "\n[truncated]\n" + text[-1200:]
+            except RuntimeError as error:
+                if "command timed out" not in str(error).lower():
+                    raise
+                status = 124
+                text = "Timeout. Inspect partial changes and try a smaller focused command."
+            feedback = f"Exit {status}. Turns left {7-step}.\n" + text
             messages.extend([{"role":"assistant","content":script},{"role":"user","content":feedback}])
             messages = messages[:2] + messages[2:][-6:]
-            (self.logs_dir / "progress.jsonl").open("a").write(json.dumps({"step":step+1,"exit":result.return_code})+"\n")
+            with (self.logs_dir / "progress.jsonl").open("a") as log:
+                log.write(json.dumps({"step":step+1,"exit":status})+"\n")
