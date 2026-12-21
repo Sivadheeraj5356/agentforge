@@ -45,3 +45,21 @@ Use the Free model benchmark workflow with either seed 51655710592365 or
 two plain models. Seeds reproduce task inputs, while inference may vary.
 The phonebench workflow checks a single Android navigation action with pinned
 Shellcode and phone-use revisions. These workflows use public synthetic data.
+
+## Shellcode single-file tasks
+
+Install Bun 1.3.14 and check out the public Shellcode client into an untracked
+client directory at the repository root before isolating the worker.
+
+```sh
+git clone https://github.com/Sivadheeraj5356/shellcode.git client
+git -C client checkout 532b2a24bda913bce55985376f47ed3266204da1
+ollama pull qwen2.5-coder:7b
+python services/evaluator/openbench/run.py --private /mnt/tasks --shellcode --output ~/runs/file
+```
+
+Use this mode for short text-output tasks only. Provide a single new extensionless
+path such as /workspace/answer in the instruction. The container needs Python 3.
+The client writes one temporary answer via the Shellcode tool, then the adapter
+creates the destination exclusively. Existing files cannot be replaced. No model
+commands are executed. Use Terminus 2 for interactive terminal tasks.

@@ -47,3 +47,10 @@ def test_harbor_private_and_public_boundaries(tmp_path):
         if row["sample"]:
             args.suite = key
             assert "*/"+row["sample"] in worker.command(args)
+
+    args.shellcode = True
+    with pytest.raises(ValueError):
+        worker.command(args)
+    args.private = tmp_path
+    args.sample = False
+    assert "file_agent:ShellcodeFileAgent" in worker.command(args)

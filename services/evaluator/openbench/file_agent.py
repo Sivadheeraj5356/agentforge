@@ -19,7 +19,7 @@ class ShellcodeFileAgent(BaseAgent):
         pass
 
     async def run(self, instruction, environment, context):
-        targets = set(re.findall(r"/workspace/([A-Za-z0-9_-]{1,64})(?=[\s.,;]|$)", instruction))
+        targets = set(re.findall(r"/workspace/([A-Za-z0-9_-]{1,64})(?=[\s,;]|\.(?:\s|$)|$)", instruction))
         if len(targets) != 1 or len(instruction) > 4096:
             raise ValueError("Expected one extensionless workspace output")
         target = targets.pop()

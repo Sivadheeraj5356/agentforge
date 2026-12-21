@@ -25,7 +25,12 @@ export default function OpenBenchmarks() {
   const group = runs.filter((r) => r.run === batch);
   const active = catalog.find((s) => s.id === suite);
   const selection = active ? "--suite " + active.id : "--private /path/to/reviewed-tasks";
-  const choice = agent.includes(":") ? "--model " + agent : "--control " + agent;
+  const choice =
+    !active && agent === "shellcode"
+      ? "--shellcode"
+      : agent.includes(":")
+        ? "--model " + agent
+        : "--control " + agent;
   const command = [
     runner,
     selection,
@@ -63,7 +68,10 @@ export default function OpenBenchmarks() {
               type="button"
               key={item.id}
               aria-pressed={item.id === suite}
-              onClick={() => setSuite(item.id)}
+              onClick={() => {
+                setSuite(item.id);
+                if (item.id !== "private" && agent === "shellcode") setAgent("qwen2.5-coder:7b");
+              }}
               className="border-border hover:bg-muted aria-pressed:border-foreground aria-pressed:bg-muted rounded-xl border p-4 text-left"
             >
               <span className="flex justify-between gap-3 font-semibold">
@@ -83,6 +91,9 @@ export default function OpenBenchmarks() {
               value={agent}
               onChange={(e) => setAgent(e.target.value)}
             >
+              {!active ? (
+                <option value="shellcode">Shellcode · 7B · single text file</option>
+              ) : null}
               {models.map((m) => (
                 <option key={m} value={m}>
                   {m.includes(":") ? "Terminus 2 · " + m : "Control · " + m}
@@ -95,6 +106,17 @@ export default function OpenBenchmarks() {
             Entire suite
           </label>
         </div>
+        {!active ? (
+          <p className="text-muted-foreground text-sm">
+            Shellcode file mode creates one new extensionless file under /workspace. The synthetic
+            control task scored 1 with the reference solution and 0 with both the unchanged starter
+            and{" "}
+            <a className="underline" href={repo + "/actions/runs/50822694147"}>
+              Terminus 2 with 7B
+            </a>
+            .
+          </p>
+        ) : null}
         <pre
           className="bg-muted whitespace-pre-wrap break-all rounded-lg p-4 text-sm"
           aria-live="polite"

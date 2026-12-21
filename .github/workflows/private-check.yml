@@ -57,6 +57,7 @@ jobs:
           docker exec model ollama pull qwen2.5-coder:7b >/tmp/pull.log 2>&1 || { tail -c 250 /tmp/pull.log; exit 1; }
           python services/evaluator/openbench/run.py --private /tmp/synthetic-local --shellcode --output /tmp/local-agent
         timeout-minutes: 10
+          python -c "import json; assert json.load(open('/tmp/local-agent/summary.json'))['rewards'] == [{'reward':1}]"
       - name: Inspect synthetic trial errors
         if: failure()
         run: find /tmp/local-agent -name exception.txt -exec tail -c 1200 {} \;
