@@ -26,7 +26,11 @@ def command(args):
             cmd += ["-i", "*/" + suite["sample"]]
     if args.limit:
         cmd += ["-l", str(args.limit)]
-    if args.model:
+    if getattr(args, "shellcode", False):
+        if not args.private:
+            raise ValueError("Shellcode file mode requires a reviewed local task")
+        cmd += ["-a", "file_agent:ShellcodeFileAgent"]
+    elif args.model:
         if not re.fullmatch(r"[a-z0-9][a-z0-9._-]*:[a-z0-9][a-z0-9._-]*", args.model) or "cloud" in args.model:
             raise ValueError("Expected a local Ollama model:tag")
         cmd += ["-a", "terminus-2", "-m", "ollama_chat/" + args.model,
@@ -44,6 +48,7 @@ def main():
     agent = parser.add_mutually_exclusive_group(required=True)
     agent.add_argument("--control", choices=["oracle", "nop"])
     agent.add_argument("--model")
+    agent.add_argument("--shellcode", action="store_true")
     parser.add_argument("--sample", action="store_true")
     parser.add_argument("--limit", type=int, default=1, help="0 runs the entire suite")
     parser.add_argument("--output", type=Path, required=True)
@@ -62,6 +67,8 @@ def main():
         "PATH", "HOME", "USERPROFILE", "SYSTEMROOT", "TEMP", "TMP", "LANG", "LOCALAPPDATA"
     }}
     env.update(LITELLM_LOCAL_MODEL_COST_MAP="True", DO_NOT_TRACK="1", OLLAMA_HOST="http://127.0.0.1:11434")
+    if args.shellcode:
+        env["PYTHONPATH"] = str(Path(__file__).resolve().parent)
     subprocess.run(cmd, check=True, env=env)
     trials = list(args.output.glob("*/*/result.json"))
     if not trials:
@@ -73,7 +80,7 @@ def main():
         if trial.get("exception_info") or not rewards:
             raise RuntimeError("Incomplete trial. Inspect local logs")
         scores.append(rewards)
-    summary = dict(suite=args.suite or "private", agent=args.model or args.control,
+    summary = dict(suite=args.suite or "private", agent="shellcode-file-7b" if args.shellcode else args.model or args.control,
                    sample=args.sample, limit=args.limit, trials=len(trials), rewards=scores)
     (args.output / "summary.json").write_text(json.dumps(summary, indent=2))
     print(json.dumps(summary))
