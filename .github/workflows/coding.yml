@@ -1,0 +1,67 @@
+name: Shellcode public coding trials
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/shellcode-harbor]
+    paths: [".github/workflows/coding.yml", "services/evaluator/openbench/coding_agent.py"]
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {suite: "aider/aider-polyglot@1", task: polyglot_python_pig-latin}
+          - {suite: "swe-bench/swe-bench-verified@2", task: matplotlib__matplotlib-14623}
+          - {suite: "terminal-bench/terminal-bench-2@1", task: chess-best-move}
+          - {suite: "terminal-bench/terminal-bench@6", task: react-lead-form}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Sivadheeraj5356/shellcode
+          ref: 532b2a24bda913bce55985376f47ed3266204da1
+          path: client
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q harbor==0.22.0
+      - name: Prepare local inference
+        run: |
+          docker run -d --name model -p 127.0.0.1:11434:11434 ollama/ollama@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
+          curl -fsS --retry 30 --retry-delay 2 --retry-all-errors http://127.0.0.1:11434/api/version
+          docker exec model ollama pull qwen2.5-coder:7b >/tmp/pull.log 2>&1 || { tail -c 250 /tmp/pull.log; exit 1; }
+      - name: Run pinned sample in Harbor
+        env:
+          PYTHONPATH: services/evaluator/openbench
+          SUITE: ${{ matrix.suite }}
+          TASK: ${{ matrix.task }}
+        run: |
+          harbor run -d "$SUITE" -i "*/$TASK" -l 1 -n 1 -e docker -a coding_agent:CodingAgent -o /tmp/jobs
+          python - <<'PY'
+          from pathlib import Path
+          import json,os
+          trial, = Path('/tmp/jobs').glob('*/*/result.json')
+          data = json.loads(trial.read_text())
+          if data.get('exception_info'):
+              raise RuntimeError(str(data['exception_info'])[:600])
+          progress = list(trial.parent.rglob('progress.jsonl'))
+          turns = sum(len(p.read_text().splitlines()) for p in progress)
+          score = data['verifier_result']['rewards']
+          summary = dict(task=os.environ['TASK'],suite=os.environ['SUITE'],turns=turns,score=score)
+          print(summary)
+          Path("trial.json").write_text(json.dumps(summary))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trial-${{ matrix.task }}
+          path: trial.json
