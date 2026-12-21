@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactElement } from "react";
 import { assertNeverExecutesUserCode } from "@agentforge/security";
 
@@ -30,6 +31,9 @@ export default async function BenchmarksPage({
           Catalog of evaluation suites. Runs pin a specific version. Terminus structural validation
           maps packages through an adapter; Harbor execution lives in the evaluator worker.
         </p>
+        <Link className="text-sm underline" href="/open-benchmarks">
+          Open suites, private runs and Shellcode results →
+        </Link>
       </header>
 
       {loadError ? (

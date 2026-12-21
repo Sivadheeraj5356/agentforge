@@ -1,0 +1,1082 @@
+[
+  {
+    "run": 50820105957,
+    "seed": 51655710592365,
+    "mode": "plain",
+    "model": "qwen2.5-coder:1.5b",
+    "results": [
+      {
+        "task": "overage",
+        "seconds": 2.08,
+        "usage": {
+          "prompt": 135,
+          "completion": 12
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 2
+      },
+      {
+        "task": "packing",
+        "seconds": 0.58,
+        "usage": {
+          "prompt": 136,
+          "completion": 12
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 0
+      },
+      {
+        "task": "clamp",
+        "seconds": 0.75,
+        "usage": {
+          "prompt": 140,
+          "completion": 17
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "rebate",
+        "seconds": 0.74,
+        "usage": {
+          "prompt": 147,
+          "completion": 13
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 91
+      },
+      {
+        "task": "clock",
+        "seconds": 0.57,
+        "usage": {
+          "prompt": 146,
+          "completion": 8
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 51
+      },
+      {
+        "task": "tiers",
+        "seconds": 0.81,
+        "usage": {
+          "prompt": 145,
+          "completion": 16
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 3
+      },
+      {
+        "task": "distance",
+        "seconds": 0.48,
+        "usage": {
+          "prompt": 135,
+          "completion": 6
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 4
+      },
+      {
+        "task": "bundle",
+        "seconds": 0.79,
+        "usage": {
+          "prompt": 136,
+          "completion": 19
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 1
+      },
+      {
+        "task": "remainder",
+        "seconds": 0.65,
+        "usage": {
+          "prompt": 136,
+          "completion": 14
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 3
+      },
+      {
+        "task": "interleave",
+        "seconds": 0.85,
+        "usage": {
+          "prompt": 148,
+          "completion": 18
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 8
+      },
+      {
+        "task": "offset",
+        "seconds": 0.61,
+        "usage": {
+          "prompt": 131,
+          "completion": 13
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "rent",
+        "seconds": 0.65,
+        "usage": {
+          "prompt": 142,
+          "completion": 12
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "stride",
+        "seconds": 0.75,
+        "usage": {
+          "prompt": 134,
+          "completion": 18
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 0
+      },
+      {
+        "task": "stock",
+        "seconds": 0.52,
+        "usage": {
+          "prompt": 137,
+          "completion": 8
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 25
+      },
+      {
+        "task": "parity",
+        "seconds": 0.8,
+        "usage": {
+          "prompt": 135,
+          "completion": 19
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "weighted",
+        "seconds": 0.74,
+        "usage": {
+          "prompt": 137,
+          "completion": 16
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 0
+      }
+    ]
+  },
+  {
+    "run": 50820105957,
+    "seed": 51655710592365,
+    "mode": "plain",
+    "model": "qwen2.5-coder:7b",
+    "results": [
+      {
+        "task": "overage",
+        "seconds": 19.55,
+        "usage": {
+          "prompt": 135,
+          "completion": 15
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "packing",
+        "seconds": 5.77,
+        "usage": {
+          "prompt": 136,
+          "completion": 13
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "clamp",
+        "seconds": 7.11,
+        "usage": {
+          "prompt": 140,
+          "completion": 17
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "rebate",
+        "seconds": 10.37,
+        "usage": {
+          "prompt": 147,
+          "completion": 27
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 80
+      },
+      {
+        "task": "clock",
+        "seconds": 5.37,
+        "usage": {
+          "prompt": 146,
+          "completion": 9
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "tiers",
+        "seconds": 9.41,
+        "usage": {
+          "prompt": 145,
+          "completion": 24
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 3
+      },
+      {
+        "task": "distance",
+        "seconds": 5.78,
+        "usage": {
+          "prompt": 135,
+          "completion": 12
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 78
+      },
+      {
+        "task": "bundle",
+        "seconds": 5.56,
+        "usage": {
+          "prompt": 136,
+          "completion": 12
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "remainder",
+        "seconds": 7.41,
+        "usage": {
+          "prompt": 136,
+          "completion": 19
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "interleave",
+        "seconds": 10.11,
+        "usage": {
+          "prompt": 148,
+          "completion": 26
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "offset",
+        "seconds": 5.81,
+        "usage": {
+          "prompt": 131,
+          "completion": 13
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "rent",
+        "seconds": 6.22,
+        "usage": {
+          "prompt": 142,
+          "completion": 13
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "stride",
+        "seconds": 8.14,
+        "usage": {
+          "prompt": 134,
+          "completion": 21
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 11
+      },
+      {
+        "task": "stock",
+        "seconds": 6.24,
+        "usage": {
+          "prompt": 137,
+          "completion": 14
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 44
+      },
+      {
+        "task": "parity",
+        "seconds": 7.99,
+        "usage": {
+          "prompt": 135,
+          "completion": 20
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "weighted",
+        "seconds": 6.74,
+        "usage": {
+          "prompt": 137,
+          "completion": 16
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      }
+    ]
+  },
+  {
+    "run": 50821179307,
+    "seed": 278953033166300,
+    "mode": "plain",
+    "model": "qwen2.5-coder:1.5b",
+    "results": [
+      {
+        "task": "overage",
+        "seconds": 4.08,
+        "usage": {
+          "prompt": 136,
+          "completion": 16
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 2
+      },
+      {
+        "task": "packing",
+        "seconds": 1.23,
+        "usage": {
+          "prompt": 136,
+          "completion": 12
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 0
+      },
+      {
+        "task": "clamp",
+        "seconds": 1.63,
+        "usage": {
+          "prompt": 141,
+          "completion": 18
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "rebate",
+        "seconds": 1.77,
+        "usage": {
+          "prompt": 148,
+          "completion": 20
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 9
+      },
+      {
+        "task": "clock",
+        "seconds": 1.26,
+        "usage": {
+          "prompt": 146,
+          "completion": 8
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 46
+      },
+      {
+        "task": "tiers",
+        "seconds": 2.04,
+        "usage": {
+          "prompt": 146,
+          "completion": 28
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "distance",
+        "seconds": 0.98,
+        "usage": {
+          "prompt": 136,
+          "completion": 6
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 4
+      },
+      {
+        "task": "bundle",
+        "seconds": 1.11,
+        "usage": {
+          "prompt": 137,
+          "completion": 8
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 3
+      },
+      {
+        "task": "remainder",
+        "seconds": 1.3,
+        "usage": {
+          "prompt": 136,
+          "completion": 14
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 5
+      },
+      {
+        "task": "interleave",
+        "seconds": 1.75,
+        "usage": {
+          "prompt": 149,
+          "completion": 19
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 5
+      },
+      {
+        "task": "offset",
+        "seconds": 1.29,
+        "usage": {
+          "prompt": 132,
+          "completion": 14
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "rent",
+        "seconds": 1.29,
+        "usage": {
+          "prompt": 143,
+          "completion": 10
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 2
+      },
+      {
+        "task": "stride",
+        "seconds": 1.53,
+        "usage": {
+          "prompt": 135,
+          "completion": 16
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 1
+      },
+      {
+        "task": "stock",
+        "seconds": 1.12,
+        "usage": {
+          "prompt": 137,
+          "completion": 8
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 31
+      },
+      {
+        "task": "parity",
+        "seconds": 1.54,
+        "usage": {
+          "prompt": 136,
+          "completion": 20
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "weighted",
+        "seconds": 1.49,
+        "usage": {
+          "prompt": 138,
+          "completion": 17
+        },
+        "model": "qwen2.5-coder:1.5b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 0
+      }
+    ]
+  },
+  {
+    "run": 50821179307,
+    "seed": 278953033166300,
+    "mode": "examples",
+    "model": "qwen2.5-coder:7b",
+    "results": [
+      {
+        "task": "overage",
+        "seconds": 12.15,
+        "usage": {
+          "prompt": 187,
+          "completion": 21
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "packing",
+        "seconds": 5.52,
+        "usage": {
+          "prompt": 185,
+          "completion": 13
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "clamp",
+        "seconds": 6.42,
+        "usage": {
+          "prompt": 187,
+          "completion": 18
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "rebate",
+        "seconds": 8.7,
+        "usage": {
+          "prompt": 205,
+          "completion": 28
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 96
+      },
+      {
+        "task": "clock",
+        "seconds": 4.62,
+        "usage": {
+          "prompt": 194,
+          "completion": 9
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "tiers",
+        "seconds": 7.53,
+        "usage": {
+          "prompt": 202,
+          "completion": 23
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 4
+      },
+      {
+        "task": "distance",
+        "seconds": 5.85,
+        "usage": {
+          "prompt": 185,
+          "completion": 15
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "bundle",
+        "seconds": 5.45,
+        "usage": {
+          "prompt": 190,
+          "completion": 13
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "remainder",
+        "seconds": 6.18,
+        "usage": {
+          "prompt": 181,
+          "completion": 19
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "interleave",
+        "seconds": 11.68,
+        "usage": {
+          "prompt": 206,
+          "completion": 43
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 0
+      },
+      {
+        "task": "offset",
+        "seconds": 5.12,
+        "usage": {
+          "prompt": 183,
+          "completion": 14
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "rent",
+        "seconds": 5.78,
+        "usage": {
+          "prompt": 195,
+          "completion": 14
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "stride",
+        "seconds": 7.49,
+        "usage": {
+          "prompt": 182,
+          "completion": 25
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 13
+      },
+      {
+        "task": "stock",
+        "seconds": 5.79,
+        "usage": {
+          "prompt": 185,
+          "completion": 14
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 39
+      },
+      {
+        "task": "parity",
+        "seconds": 5.98,
+        "usage": {
+          "prompt": 191,
+          "completion": 15
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "weighted",
+        "seconds": 6.38,
+        "usage": {
+          "prompt": 190,
+          "completion": 17
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      }
+    ]
+  },
+  {
+    "run": 50821179307,
+    "seed": 278953033166300,
+    "mode": "plain",
+    "model": "qwen2.5-coder:7b",
+    "results": [
+      {
+        "task": "overage",
+        "seconds": 9.61,
+        "usage": {
+          "prompt": 136,
+          "completion": 16
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "packing",
+        "seconds": 3.95,
+        "usage": {
+          "prompt": 136,
+          "completion": 13
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "clamp",
+        "seconds": 4.99,
+        "usage": {
+          "prompt": 141,
+          "completion": 18
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "rebate",
+        "seconds": 7.03,
+        "usage": {
+          "prompt": 148,
+          "completion": 28
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 96
+      },
+      {
+        "task": "clock",
+        "seconds": 3.16,
+        "usage": {
+          "prompt": 146,
+          "completion": 9
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "tiers",
+        "seconds": 5.14,
+        "usage": {
+          "prompt": 146,
+          "completion": 19
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 23
+      },
+      {
+        "task": "distance",
+        "seconds": 3.98,
+        "usage": {
+          "prompt": 136,
+          "completion": 13
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 74
+      },
+      {
+        "task": "bundle",
+        "seconds": 3.82,
+        "usage": {
+          "prompt": 137,
+          "completion": 12
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "remainder",
+        "seconds": 5.22,
+        "usage": {
+          "prompt": 136,
+          "completion": 19
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "interleave",
+        "seconds": 8.58,
+        "usage": {
+          "prompt": 149,
+          "completion": 36
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "offset",
+        "seconds": 4.2,
+        "usage": {
+          "prompt": 132,
+          "completion": 14
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "rent",
+        "seconds": 4.18,
+        "usage": {
+          "prompt": 143,
+          "completion": 14
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "stride",
+        "seconds": 5.94,
+        "usage": {
+          "prompt": 135,
+          "completion": 23
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 13
+      },
+      {
+        "task": "stock",
+        "seconds": 4.14,
+        "usage": {
+          "prompt": 137,
+          "completion": 14
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 0.0,
+        "passed": 39
+      },
+      {
+        "task": "parity",
+        "seconds": 5.3,
+        "usage": {
+          "prompt": 136,
+          "completion": 20
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      },
+      {
+        "task": "weighted",
+        "seconds": 4.71,
+        "usage": {
+          "prompt": 138,
+          "completion": 17
+        },
+        "model": "qwen2.5-coder:7b",
+        "oracle": 1.0,
+        "nop": 0.0,
+        "byo": 1.0,
+        "passed": 100
+      }
+    ]
+  }
+]

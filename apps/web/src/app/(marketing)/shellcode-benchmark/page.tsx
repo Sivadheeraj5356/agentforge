@@ -52,8 +52,11 @@ export default function BenchmarkPage() {
         </a>
       </div>
       <p className="text-muted-foreground mt-10 font-mono text-xs uppercase tracking-widest">
-        AgentForge / Experiment 02
+        AgentForge / Six-task archive
       </p>
+      <Link className="underline" href="/open-benchmarks">
+        See the 32-instance Shellcode comparison and Android run →
+      </Link>
       <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
         Shellcode × Qwen2.5-Coder
       </h1>

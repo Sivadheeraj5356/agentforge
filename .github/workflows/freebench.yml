@@ -25,9 +25,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {size: "1.5b", mode: plain}
-          - {size: "7b", mode: plain}
-          - {size: "7b", mode: examples}
+          - { size: "1.5b", mode: plain }
+          - { size: "7b", mode: plain }
+          - { size: "7b", mode: examples }
     env:
       PROMPT_MODE: ${{ matrix.mode }}
       MODEL_SIZE: ${{ matrix.size }}

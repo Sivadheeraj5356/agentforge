@@ -1,0 +1,8 @@
+{
+  "agent": "Shellcode",
+  "device": "phone-use Android 29 emulator",
+  "model": "qwen2.5vl:3b",
+  "task": "navigate-display",
+  "brightness_control_visible": true,
+  "reward": 1
+}
