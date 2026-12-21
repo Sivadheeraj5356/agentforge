@@ -357,7 +357,10 @@ def test_harbor_absent_fails_clearly_never_fakes_a_pass() -> None:
         )
 
 
-@pytest.mark.skipif(not _harbor_cli_ready(), reason="Harbor CLI not installed or unresponsive")
+@pytest.mark.skipif(
+    os.environ.get("AGENTFORGE_ENABLE_HARBOR") != "1" or not _harbor_cli_ready(),
+    reason="Legacy smoke requires AGENTFORGE_ENABLE_HARBOR=1 and the Harbor CLI",
+)
 def test_harbor_oracle_and_nop_smoke() -> None:
     oracle = run_evaluation(
         RunRequest(
@@ -366,6 +369,7 @@ def test_harbor_oracle_and_nop_smoke() -> None:
             recipe="binary",
             attempt_count=1,
             sandbox_provider="harbor",
+            enable_harbor=True,
             timeout_seconds=180,
             fixtures_dir=str(_FIXTURES),
             harbor_bin="harbor",
@@ -380,6 +384,7 @@ def test_harbor_oracle_and_nop_smoke() -> None:
             recipe="binary",
             attempt_count=1,
             sandbox_provider="harbor",
+            enable_harbor=True,
             timeout_seconds=180,
             fixtures_dir=str(_FIXTURES),
             harbor_bin="harbor",
