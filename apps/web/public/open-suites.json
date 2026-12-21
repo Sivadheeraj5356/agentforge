@@ -1,0 +1,6 @@
+[
+ {"id":"terminal-2","name":"Terminal-Bench 2.0","ref":"terminal-bench/terminal-bench-2@1","tasks":89,"description":"Multi-step work in a terminal","sample":"chess-best-move"},
+ {"id":"swe-verified","name":"SWE-bench Verified","ref":"swe-bench/swe-bench-verified@2","tasks":500,"description":"Repository repairs from real issues","sample":"matplotlib__matplotlib-14623"},
+ {"id":"aider","name":"Aider Polyglot","ref":"aider/aider-polyglot@1","tasks":225,"description":"Code editing across six languages","sample":"polyglot_java_affine-cipher"},
+ {"id":"terminal","name":"Terminal-Bench","ref":"terminal-bench/terminal-bench@6","tasks":66,"description":"Original terminal task collection","sample":null}
+]
