@@ -1,5 +1,8 @@
 name: Free model benchmark
 on:
+  push:
+    branches: [feat/open-evals]
+    paths: ["services/evaluator/freebench/run.py"]
   workflow_dispatch:
     inputs:
       seed:
@@ -9,9 +12,23 @@ on:
 permissions:
   contents: read
 jobs:
-  benchmark:
+  seed:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    outputs:
+      value: ${{ steps.generate.outputs.value }}
+    steps:
+      - id: generate
+        run: python -c "import secrets;print('value=',secrets.randbits(48),sep='')" >> "$GITHUB_OUTPUT"
+  benchmark:
+    needs: seed
+    strategy:
+      fail-fast: false
+      matrix:
+        size: ["1.5b", "7b"]
+    env:
+      MODEL_SIZE: ${{ matrix.size }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,7 +49,7 @@ jobs:
         run: |
           docker run -d --name local-model -p 127.0.0.1:11434:11434 ollama/ollama@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
           curl -fsS --retry 30 --retry-delay 2 --retry-all-errors http://127.0.0.1:11434/api/version
-          docker exec local-model ollama pull qwen2.5-coder:1.5b > /tmp/model-pull.log 2>&1 || { tail -c 300 /tmp/model-pull.log; exit 1; }
+          docker exec local-model ollama pull qwen2.5-coder:$MODEL_SIZE > /tmp/model-pull.log 2>&1 || { tail -c 300 /tmp/model-pull.log; exit 1; }
           docker exec local-model ollama list
           docker pull python:3.12-slim
           cp services/evaluator/freebench/agent.ts client/bench.ts
@@ -40,11 +57,11 @@ jobs:
         env:
           PYTHONPATH: services/evaluator/src
           AGENTFORGE_EVAL_IMAGE: python:3.12-slim
-          BENCHMARK_SEED: ${{ inputs.seed }}
+          BENCHMARK_SEED: ${{ inputs.seed || needs.seed.outputs.value }}
           SHELLCODE_ENTRY: client/bench.ts
         run: python services/evaluator/freebench/run.py
       - uses: actions/upload-artifact@v4
         with:
-          name: freebench
+          name: freebench-${{ matrix.size }}
           path: freebench.json
           if-no-files-found: error

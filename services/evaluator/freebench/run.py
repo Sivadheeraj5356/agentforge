@@ -30,6 +30,16 @@ def instances(r):
          f"(x-y)%{c}", lambda x,y: divmod(x-y,c)[1]),
         ("tiers", f"Charge {a} each for the first {b} units of x and {a+2} each after that. Add a fixed delivery fee y once.",
          f"min(x,{b})*{a}+max(0,x-{b})*{a+2}+y", lambda x,y: y+sum(a if i<b else a+2 for i in range(x))),
+        ("distance", f"Distance between x and y after a free allowance of {a}. Return zero inside the allowance.", f"max(0,abs(x-y)-{a})", lambda x,y:max(0,max(x,y)-min(x,y)-a)),
+        ("bundle", f"Each complete group of {a} items from x earns {b} points. Add y bonus points.", f"x//{a}*{b}+y", lambda x,y:divmod(x,a)[0]*b+y),
+        ("remainder", f"How many extra items make x+y divisible by {b}? Return the smallest nonnegative number.", f"(-(x+y))%{b}", lambda x,y:next(i for i in range(b) if (x+y+i)%b==0)),
+        ("interleave", f"Pair each x item with one y item until one side runs out. Each pair earns {b}, each unpaired item earns {a}. Return total.", f"min(x,y)*{b}+abs(x-y)*{a}",lambda x,y:a*(x+y)+(b-2*a)*min(x,y)),
+        ("offset", f"Return the smaller of x plus {b} and y plus {a}.", f"min(x+{b},y+{a})",lambda x,y:x+b if x+b<y+a else y+a),
+        ("rent", f"Rent for x days costs {a} per day up to a total cap of {c}. Add y after applying the cap.", f"min({c},x*{a})+y",lambda x,y:y+(c if x*a>c else x*a)),
+        ("stride", f"Count multiples of {a} strictly greater than the smaller input and at most the larger input.", f"abs(x//{a}-y//{a})",lambda x,y:sum(i%a==0 for i in range(min(x,y)+1,max(x,y)+1))),
+        ("stock", f"Start with x items, receive {b}, sell up to y available items. Return leftover stock.", f"max(0,x+{b}-y)",lambda x,y:x+b-min(y,x+b)),
+        ("parity", f"If x+y is odd return {a} times x, else return {b} times y.", f"{a}*x if (x+y)%2 else {b}*y",lambda x,y:b*y if x%2==y%2 else a*x),
+        ("weighted", f"Return the weighted average of x with weight {a} and y with weight {b}, rounded down.", f"({a}*x+{b}*y)//{a+b}",lambda x,y:divmod(a*x+b*y,a+b)[0]),
     ]
 
 

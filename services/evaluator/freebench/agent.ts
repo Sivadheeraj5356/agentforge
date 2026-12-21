@@ -1,13 +1,13 @@
 import {chat} from "./packages/core/src/llm";
 import {runTool} from "./packages/core/src/tools";
 import {isAllowed} from "./packages/core/src/router";
-const model = {provider:"ollama", id:"qwen2.5-coder:1.5b", tier:"standard", cost:"local", free:true} as const;
+const model = {provider:"ollama", id:process.env.MODEL_SIZE==="7b"?"qwen2.5-coder:7b":"qwen2.5-coder:1.5b", tier:"standard", cost:"local", free:true} as const;
 if (!isAllowed(model, "free")) throw Error("Local model refused");
 const ctx={cwd:process.cwd(),yolo:false,approve:async (action:string)=>action==="edit solution.py"};
 const source=await runTool("read_file",{path:"solution.py"},ctx);
 const task=await runTool("read_file",{path:"instruction.txt"},ctx);
 const result=await chat(model,[
- {role:"system",content:"Complete the Python return expression. Reply with only a single expression on one line. No markdown, explanation or function definition. Use integer arithmetic, comparisons, min, max, abs and Python conditional expressions as needed."},
+ {role:"system",content:"Complete the Python return expression. Reply with only a single expression on one line. No markdown, explanation or function definition. Use only x, y, integer literals, + - * // % comparisons, min, max, abs and conditional expressions (A if condition else B). Never use /, math, round or helper functions. Check zero and boundary inputs silently. Replace None with the expression only."},
  {role:"user",content:task+"\n"+source}
 ],undefined,{env:{},signal:AbortSignal.timeout(180000),fetchImpl:async(url,init)=>{
  if(String(url)!=="http://localhost:11434/v1/chat/completions")throw Error("Only loopback allowed");
