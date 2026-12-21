@@ -24,7 +24,7 @@ jobs:
           mkdir -p "$t"/{environment,tests,solution}
           echo 'version = "1.0"' > "$t/task.toml"
           echo 'Write the word ready in /workspace/state.' > "$t/instruction.md"
-          printf 'FROM python:3.12-slim\nWORKDIR /workspace\n' > "$t/environment/Dockerfile"
+          printf 'FROM python:3.12-slim\nRUN apt-get update && apt-get install -y tmux asciinema\nWORKDIR /workspace\n' > "$t/environment/Dockerfile"
           printf '#!/bin/bash\necho ready > /workspace/state\n' > "$t/solution/solve.sh"
           cat > "$t/tests/test.sh" <<'EOF'
           #!/bin/bash
@@ -41,3 +41,13 @@ jobs:
           for kind, expected in [('oracle',1),('nop',0)]:
               assert json.load(open(f'/tmp/{kind}/summary.json'))['rewards'] == [{'reward':expected}]
           PY
+      - name: Exercise a local Ollama agent on the same synthetic folder
+        run: |
+          docker run -d --name model -p 127.0.0.1:11434:11434 ollama/ollama@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
+          curl -fsS --retry 30 --retry-delay 2 --retry-all-errors http://127.0.0.1:11434/api/version
+          docker exec model ollama pull qwen2.5-coder:7b >/tmp/pull.log 2>&1 || { tail -c 250 /tmp/pull.log; exit 1; }
+          python services/evaluator/openbench/run.py --private /tmp/synthetic-local --model qwen2.5-coder:7b --output /tmp/local-agent
+        timeout-minutes: 10
+      - name: Inspect synthetic trial errors
+        if: failure()
+        run: find /tmp/local-agent -name exception.txt -exec tail -c 1200 {} \;
