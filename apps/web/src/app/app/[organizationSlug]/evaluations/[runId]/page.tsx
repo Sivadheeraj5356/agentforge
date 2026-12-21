@@ -129,7 +129,9 @@ export default async function EvaluationRunPage({
 
       {trials.length === 0 ? (
         <p className="text-muted-foreground text-sm">
-          No trials yet. Start `python -m evaluator worker` with the service role to claim this job.
+          {run.status === "failed"
+            ? "No trials were recorded. Check the evaluator logs and agent configuration before starting a new run."
+            : "No trials yet. Check that an evaluator worker is running."}
         </p>
       ) : (
         <ol className="flex flex-col gap-4">

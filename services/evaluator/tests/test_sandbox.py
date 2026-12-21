@@ -174,6 +174,20 @@ def test_isolated_argv_rejects_docker_socket() -> None:
 
 
 @pytest.mark.skipif(_SKIP_ISOLATED, reason="docker required")
+def test_isolated_byo_example_grades_broken_orders() -> None:
+    from evaluator.sandbox.isolated import IsolatedSandbox
+
+    sandbox = IsolatedSandbox(str(_FIXTURES), byo_cmd="python /opt/byo/agent.py")
+    trial = sandbox.run_trial(
+        task_key="broken-orders-api",
+        agent_kind="byo",
+        recipe="binary",
+        timeout_seconds=60,
+    )
+    assert trial.reward == 1.0, trial.log[-1500:]
+
+
+@pytest.mark.skipif(_SKIP_ISOLATED, reason="docker required")
 def test_isolated_oracle_solves_and_nop_fails() -> None:
     from evaluator.sandbox.isolated import IsolatedSandbox
 
