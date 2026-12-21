@@ -1,0 +1,39 @@
+name: Aider paired controls
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/shellcode-harbor]
+    paths: [".github/workflows/aider-controls.yml"]
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [polyglot_python_pig-latin, polyglot_python_dominoes, polyglot_python_bowling]
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q harbor==0.22.0
+      - name: Verify the public task controls
+        env:
+          TASK: ${{ matrix.task }}
+        run: |
+          for kind in oracle nop; do
+            harbor run -d aider/aider-polyglot@1 -i "*/$TASK" -l 1 -n 1 -e docker -a "$kind" -o "/tmp/$kind"
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for kind, expected in [('oracle',1),('nop',0)]:
+              trial, = Path('/tmp',kind).glob('*/*/result.json')
+              data=json.loads(trial.read_text())
+              assert not data.get('exception_info')
+              reward=data['verifier_result']['rewards']['reward']
+              print(kind,reward)
+              assert reward == expected
+          PY
