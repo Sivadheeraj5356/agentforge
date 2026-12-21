@@ -28,8 +28,8 @@ jobs:
           python-version: '3.12'
       - name: Prepare CPU inference and offline grader
         run: |
-          docker run -d --name local-model -p 127.0.0.1:11434:11434 ollama/ollama
-          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:11434/api/version
+          docker run -d --name local-model -p 127.0.0.1:11434:11434 ollama/ollama@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
+          curl -fsS --retry 30 --retry-delay 2 --retry-all-errors http://127.0.0.1:11434/api/version
           docker exec local-model ollama pull qwen2.5-coder:1.5b > /tmp/model-pull.log 2>&1 || { tail -c 300 /tmp/model-pull.log; exit 1; }
           docker exec local-model ollama list
           docker pull python:3.12-slim
