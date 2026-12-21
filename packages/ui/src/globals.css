@@ -6,9 +6,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: var(--font-agentforge-sans), "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-agentforge-serif), "Source Serif 4", ui-serif, Georgia, serif;
-  --font-mono: var(--font-agentforge-mono), "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
   --color-background: var(--agentforge-background);
   --color-foreground: var(--agentforge-foreground);
