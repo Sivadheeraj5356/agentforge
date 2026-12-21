@@ -1,0 +1,43 @@
+name: Private runner synthetic checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/open-evals]
+    paths: [".github/workflows/private-check.yml"]
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q harbor==0.22.0
+      - name: Build disposable local task and verify both controls
+        run: |
+          t=/tmp/synthetic-local/repair
+          mkdir -p "$t"/{environment,tests,solution}
+          echo 'version = "1.0"' > "$t/task.toml"
+          echo 'Write the word ready in /workspace/state.' > "$t/instruction.md"
+          printf 'FROM python:3.12-slim\nWORKDIR /workspace\n' > "$t/environment/Dockerfile"
+          printf '#!/bin/bash\necho ready > /workspace/state\n' > "$t/solution/solve.sh"
+          cat > "$t/tests/test.sh" <<'EOF'
+          #!/bin/bash
+          mkdir -p /logs/verifier
+          if grep -qx ready /workspace/state; then score=1; else score=0; fi
+          echo "$score" > /logs/verifier/reward.txt
+          EOF
+          chmod +x "$t/solution/solve.sh" "$t/tests/test.sh"
+          for kind in oracle nop; do
+            python services/evaluator/openbench/run.py --private /tmp/synthetic-local --control "$kind" --output "/tmp/$kind"
+          done
+          python - <<'PY'
+          import json
+          for kind, expected in [('oracle',1),('nop',0)]:
+              assert json.load(open(f'/tmp/{kind}/summary.json'))['rewards'] == [{'reward':expected}]
+          PY
