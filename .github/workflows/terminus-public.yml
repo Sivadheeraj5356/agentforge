@@ -1,0 +1,87 @@
+name: Terminus public data trials
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/shellcode-harbor]
+    paths: [".github/workflows/terminus-public.yml"]
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [53, 54, 71]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Sivadheeraj5356/shellcode
+          ref: 532b2a24bda913bce55985376f47ed3266204da1
+          path: client
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Sivadheeraj5356/terminus-logs
+          ref: 511b6dc83d88b0e3e1555de269f3c90f296379df
+          path: catalog-source
+          persist-credentials: false
+          sparse-checkout: catalog
+      - name: Select a pinned public data task
+        env:
+          TASK: ${{ matrix.task }}
+        run: |
+          cd catalog-source
+          python - <<'PY'
+          import subprocess,json,os,re
+          from pathlib import Path
+          index=int(os.environ["TASK"])
+          assert index in (53,54,71)
+          record=json.loads(Path("catalog/tasks.jsonl").read_text().splitlines()[index])
+          assert record["category"]=="data-processing" and not record["allow_internet"]
+          assert re.fullmatch("[a-zA-Z0-9_-]+",record["id"])
+          path="tasks/latest/"+record["id"]
+          subprocess.run(["git","sparse-checkout","add",path],check=True)
+          Path(path).rename("/tmp/reviewed-task")
+          PY
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q harbor==0.22.0
+      - name: Prepare local inference
+        run: |
+          docker run -d --name model -p 127.0.0.1:11434:11434 ollama/ollama@sha256:d77166071334b4e4f1047054cbf9492e444b2d34dcd4b4dea571ef3aeeed896d
+          curl -fsS --retry 30 --retry-delay 2 --retry-all-errors http://127.0.0.1:11434/api/version
+          docker exec model ollama pull qwen2.5-coder:7b >/tmp/pull.log 2>&1 || { tail -c 250 /tmp/pull.log; exit 1; }
+      - name: Run pinned sample in Harbor
+        env:
+          PYTHONPATH: services/evaluator/openbench
+          SUITE: terminus-public-511b6dc
+          TASK: ${{ matrix.task }}
+        run: |
+          harbor run -p /tmp/reviewed-task -l 1 -n 1 -e docker -a coding_agent:CodingAgent -o /tmp/jobs
+          python - <<'PY'
+          from pathlib import Path
+          import json,os
+          trial, = Path('/tmp/jobs').glob('*/*/result.json')
+          data = json.loads(trial.read_text())
+          if data.get('exception_info'):
+              raise RuntimeError(str(data['exception_info'])[:600])
+          progress = list(trial.parent.rglob('progress.jsonl'))
+          turns = sum(len(p.read_text().splitlines()) for p in progress)
+          score = data['verifier_result']['rewards']
+          summary = dict(task=os.environ['TASK'],suite=os.environ['SUITE'],turns=turns,score=score)
+          print(summary)
+          Path("trial.json").write_text(json.dumps(summary))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: terminus-${{ matrix.task }}
+          path: trial.json
