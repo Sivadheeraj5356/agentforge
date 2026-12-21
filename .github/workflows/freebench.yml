@@ -24,8 +24,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        size: ["1.5b", "7b"]
+        include:
+          - {size: "1.5b", mode: plain}
+          - {size: "7b", mode: plain}
+          - {size: "7b", mode: examples}
     env:
+      PROMPT_MODE: ${{ matrix.mode }}
       MODEL_SIZE: ${{ matrix.size }}
     runs-on: ubuntu-latest
     timeout-minutes: 50
@@ -62,6 +66,6 @@ jobs:
         run: python services/evaluator/freebench/run.py
       - uses: actions/upload-artifact@v4
         with:
-          name: freebench-${{ matrix.size }}
+          name: freebench-${{ matrix.size }}-${{ matrix.mode }}
           path: freebench.json
           if-no-files-found: error

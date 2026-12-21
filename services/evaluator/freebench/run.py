@@ -61,6 +61,13 @@ def main():
             visible = root/"visible"
             visible.mkdir()
             (visible/"solution.py").write_text(BASE)
+            mode = os.environ.get("PROMPT_MODE", "plain")
+            if mode == "examples":
+                # Outside the entire graded input domain, independent of the hidden RNG.
+                task += " Examples: " + ", ".join(
+                    f"solve({x},{y})={reference(x,y)}"
+                    for x, y in [(212, 3), (4, 221), (231, 231), (207, 215)]
+                )
             (visible/"instruction.txt").write_text(task+" Inputs x and y are nonnegative integers. Return an integer.")
             start = time.monotonic()
             reply = json.loads(subprocess.check_output(["bun",str(agent)],cwd=visible,timeout=195))
@@ -88,7 +95,7 @@ def main():
                 raise RuntimeError("invalid controls")
             print(json.dumps(row),flush=True)
             results.append(row)
-    Path("freebench.json").write_text(json.dumps({"seed":seed,"results":results},indent=2))
+    Path("freebench.json").write_text(json.dumps({"seed":seed,"mode":mode,"results":results},indent=2))
 
 
 if __name__ == "__main__":
