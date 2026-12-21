@@ -71,6 +71,32 @@ def main():
             (visible/"instruction.txt").write_text(task+" Inputs x and y are nonnegative integers. Return an integer.")
             start = time.monotonic()
             reply = json.loads(subprocess.check_output(["bun",str(agent)],cwd=visible,timeout=195))
+            if mode == "repair":
+                from reward import score
+                first = (visible/"solution.py").read_text()
+                # Public probes occupy a separate domain. Never reuse hidden cases.
+                probes = [(x,y,reference(x,y)) for x,y in
+                          [(201,0),(0,201),(201,201),(205,207),(208,205),(219,1),
+                           (1,223),(17,207),(3,201),(10,202),(223,220),(40,240)]]
+                failures = [(x,y,v) for x,y,v in probes if not score(first,[(x,y,v)])]
+                reply["probe_passes"] = len(probes)-len(failures)
+                reply["retries"] = 0
+                reply["accepted"] = False
+                if failures:
+                    prompt = task + " Inputs are nonnegative integers. Your previous attempt was " + first
+                    prompt += " Wrong outputs. Required: " + ", ".join(
+                        f"solve({x},{y})={v}" for x,y,v in failures[:3])
+                    prompt += ". Correct the general rule. Return only the Python integer expression."
+                    (visible/"instruction.txt").write_text(prompt)
+                    (visible/"solution.py").write_text(BASE)
+                    retry = json.loads(subprocess.check_output(["bun",str(agent)],cwd=visible,timeout=195))
+                    reply["retries"] = 1
+                    reply["retry_usage"] = retry.get("usage")
+                    new = (visible/"solution.py").read_text()
+                    if score(new,probes) > reply["probe_passes"]:
+                        reply["accepted"] = True
+                    else:
+                        (visible/"solution.py").write_text(first)
             elapsed = round(time.monotonic()-start,2)
             candidate = (visible/"solution.py").read_bytes()
             # Generate the hidden tests only after inference completes.
@@ -91,6 +117,8 @@ def main():
                 row[kind] = trial.reward
                 if kind == "byo":
                     row["passed"] = int(trial.metrics["cases_passed"])
+            if mode == "repair":
+                row["first_passed"] = score(first,cases)
             if row["oracle"] != 1 or row["nop"] != 0:
                 raise RuntimeError("invalid controls")
             print(json.dumps(row),flush=True)
