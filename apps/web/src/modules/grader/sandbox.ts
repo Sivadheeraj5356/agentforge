@@ -48,33 +48,42 @@ export function graderAllowDomains(supabaseUrl: string): string[] {
 }
 
 const BOOTSTRAP_LINES = [
-  "exec > >(tee -a /tmp/boot.log) 2>&1",
+  "exec 3>/tmp/grader-stage",
+  "umask 077",
+  "exec >/tmp/boot.log 2>&1",
+  "echo packages >&3",
   "set -euo pipefail",
-  "trap 'echo BOOTSTRAP_FAILED at line $LINENO' ERR",
+  "trap 'echo failed >&3' ERR",
   "export DEBIAN_FRONTEND=noninteractive",
   "sed -i 's|http://|https://|g' /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true",
   "apt-get update -qq",
   "apt-get install -y -qq --no-install-recommends docker.io git python3 python3-venv ca-certificates",
+  "echo docker >&3",
   "nohup dockerd >/tmp/dockerd.log 2>&1 &",
   "for i in $(seq 1 60); do docker info >/dev/null 2>&1 && break; sleep 1; done",
   "docker info >/dev/null",
+  "echo checkout >&3",
   'git clone --depth 1 "$GRADER_REPO_URL" /opt/agentforge',
   "cd /opt/agentforge",
+  "echo image >&3",
   'docker build -q -t "$AGENTFORGE_EVAL_IMAGE" -f services/evaluator/docker/eval-python.Dockerfile . >/dev/null',
+  "echo dependencies >&3",
   "python3 -m venv /opt/venv",
   "/opt/venv/bin/pip install --quiet --disable-pip-version-check -e services/evaluator",
-  '/opt/venv/bin/python -m evaluator.import_tasks --root fixtures/eval --write >/tmp/import.log 2>&1 || rc=$?; rc=${rc:-0}; tail -30 /tmp/import.log; if [ "$rc" -eq 0 ]; then echo IMPORT_OK; else echo "BOOTSTRAP_FAILED IMPORT_FAILED rc=$rc"; exit "$rc"; fi',
+  "echo catalog >&3",
+  '/opt/venv/bin/python -m evaluator.import_tasks --root fixtures/eval --write >/tmp/import.log 2>&1 || rc=$?; rc=${rc:-0}; if [ "$rc" -eq 0 ]; then echo IMPORT_OK; else echo import_failed >&3; echo "BOOTSTRAP_FAILED IMPORT_FAILED rc=$rc"; exit "$rc"; fi',
+  "echo grading >&3",
   "idle=0",
   "end=$((SECONDS + GRADER_DRAIN_BUDGET_SECONDS))",
   "while [ $SECONDS -lt $end ]; do",
-  "  /opt/venv/bin/python -m evaluator worker > /tmp/w.out 2>&1 || { echo BOOTSTRAP_FAILED worker; exit 1; }",
+  "  /opt/venv/bin/python -m evaluator worker > /tmp/w.out 2>&1 || { echo worker_failed >&3; echo BOOTSTRAP_FAILED worker; exit 1; }",
   "  out=$(tail -1 /tmp/w.out)",
-  '  echo "drain: $out"',
+
   '  if [ "$out" = "idle" ]; then idle=$((idle+1)); else idle=0; fi',
   '  [ "$idle" -ge 3 ] && break',
   "  sleep 2",
   "done",
-  "echo GRADER_DRAIN_DONE",
+  "echo done >&3",
 ];
 
 export function graderBootstrapScript(): string {
@@ -143,13 +152,31 @@ export async function launchGraderSandbox(reason: string): Promise<GraderLaunchR
     });
     streamGraderBootstrap(sandbox);
     return { launched: true, sandboxName: sandbox.name, reason };
-  } catch (error) {
+  } catch {
     return {
       launched: false,
       reason,
-      error: error instanceof Error ? error.message : String(error),
+      error: "Sandbox launch failed",
     };
   }
+}
+
+const stages = new Set([
+  "packages",
+  "docker",
+  "checkout",
+  "image",
+  "dependencies",
+  "catalog",
+  "grading",
+  "import_failed",
+  "worker_failed",
+  "failed",
+  "done",
+]);
+export function graderStage(raw: string): string | undefined {
+  const stage = raw.trim();
+  return stages.has(stage) ? stage : undefined;
 }
 
 /** Stream bootstrap/drain progress into Vercel function logs while the
@@ -161,13 +188,13 @@ function streamGraderBootstrap(sandbox: Sandbox): void {
       try {
         const tail = await sandbox.runCommand({
           cmd: "tail",
-          args: ["-c", "3000", "/tmp/boot.log"],
+          args: ["-n", "1", "/tmp/grader-stage"],
+          sudo: true,
         });
-        const text = (await tail.stdout()).trim();
-        if (text) {
-          console.log(`[grader ${sandbox.name}] ${text.slice(-1200)}`);
-        }
-        if (text.includes("GRADER_DRAIN_DONE") || text.includes("BOOTSTRAP_FAILED")) {
+        const stage = graderStage(await tail.stdout());
+        if (!stage) continue;
+        console.log("[grader]", stage);
+        if (["done", "failed", "worker_failed", "import_failed"].includes(stage)) {
           try {
             await sandbox.stop();
           } catch {

@@ -127,8 +127,8 @@ export async function POST(request: Request): Promise<Response> {
       if (!result.launched) {
         console.error("Grader launch failed. Evaluation remains queued for retry.");
       }
-    } catch (launchError) {
-      console.error("grader launch failed", launchError);
+    } catch {
+      console.error("Grader launch failed. Evaluation remains queued for retry.");
     }
   });
   return NextResponse.json({ evaluation: data }, { status: 201 });

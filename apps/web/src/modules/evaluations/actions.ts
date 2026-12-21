@@ -36,8 +36,8 @@ function scheduleGraderLaunch(): void {
       if (!result.launched) {
         console.error("Grader launch failed. Evaluation remains queued for retry.");
       }
-    } catch (launchError) {
-      console.error("grader launch failed", launchError);
+    } catch {
+      console.error("Grader launch failed. Evaluation remains queued for retry.");
     }
   });
 }
@@ -116,7 +116,7 @@ async function enqueueParsed(parsed: {
   revalidatePath(`/app/${organization.slug}/results`);
   return {
     ok: true,
-    message: `Queued run ${run.run_number}. Grading starts automatically; the daily cron is the fallback.`,
+    message: `Queued run ${run.run_number}. Automatic grading requested. Check the run for progress.`,
   };
 }
 
@@ -195,7 +195,7 @@ export async function enqueueAblationAction(
     return {
       ok: true,
       message:
-        "Queued binary, continuous, and hybrid oracle runs. Grading starts automatically; the daily cron is the fallback.",
+        "Queued binary, continuous, and hybrid oracle runs. Automatic grading requested. Check the run for progress.",
     };
   } catch {
     return { ok: false, error: "Ablation could not be queued." };

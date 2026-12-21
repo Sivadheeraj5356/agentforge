@@ -11,6 +11,7 @@ vi.mock("@vercel/sandbox", () => ({
 }));
 
 import {
+  graderStage,
   graderAllowDomains,
   graderBootstrapScript,
   graderSandboxEnv,
@@ -123,7 +124,15 @@ describe("launchGraderSandbox", () => {
     const result = await launchGraderSandbox("cron");
     expect(result.launched).toBe(false);
     if (!result.launched) {
-      expect(result.error).toBe("quota");
+      expect(result.error).toBe("Sandbox launch failed");
     }
   });
+});
+
+it("only forwards known progress markers", () => {
+  expect(graderStage("grading\n")).toBe("grading");
+  expect(graderStage("done\nprivate task")).toBeUndefined();
+  expect(graderStage("token=secret")).toBeUndefined();
+  expect(graderStage("worker_failed")).toBe("worker_failed");
+  expect(graderBootstrapScript()).not.toContain("tee -a");
 });
