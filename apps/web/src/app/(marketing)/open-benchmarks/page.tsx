@@ -114,6 +114,10 @@ export default function OpenBenchmarks() {
             <a className="underline" href={repo + "/actions/runs/50822694147"}>
               Terminus 2 with 7B
             </a>
+            .{" "}
+            <a className="underline" href={repo + "/actions/runs/50825108895"}>
+              Shellcode with 7B scored 1 on the same task
+            </a>
             .
           </p>
         ) : null}
