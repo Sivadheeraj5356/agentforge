@@ -1,0 +1,264 @@
+{
+  "repairs": [
+    {
+      "run": 50841074843,
+      "job": 156913217819,
+      "name": "benchmark (7b, repair)",
+      "status": "success",
+      "seed": 125111239684558,
+      "tasks": 16,
+      "checks": 1600,
+      "attempts": 20,
+      "accepted": 1,
+      "initial": 1417,
+      "final": 1439,
+      "initially_solved": 12,
+      "finally_solved": 13,
+      "changes": {
+        "unchanged": 15,
+        "improved": 1
+      },
+      "mean_change_pp": 1.375,
+      "exploratory_task_bootstrap_95_pp": [0.0, 4.125]
+    },
+    {
+      "run": 50842220339,
+      "job": 156917188763,
+      "name": "benchmark (7b, repair)",
+      "status": "success",
+      "seed": 278863829470733,
+      "tasks": 16,
+      "checks": 1600,
+      "attempts": 20,
+      "accepted": 2,
+      "initial": 1344,
+      "final": 1398,
+      "initially_solved": 12,
+      "finally_solved": 13,
+      "changes": {
+        "unchanged": 14,
+        "improved": 2
+      },
+      "mean_change_pp": 3.375,
+      "exploratory_task_bootstrap_95_pp": [0.0, 8.75]
+    }
+  ],
+  "trials": [
+    {
+      "agent": "Shell 2.0",
+      "run": 50840409342,
+      "job": 156910800810,
+      "task": "chess-best-move",
+      "status": "in_progress",
+      "turns": null,
+      "reward": null
+    },
+    {
+      "agent": "Shell 2.0",
+      "run": 50840409342,
+      "job": 156910801293,
+      "task": "react-lead-form",
+      "status": "operation timed out",
+      "turns": null,
+      "reward": null
+    },
+    {
+      "agent": "Shell 2.0",
+      "run": 50840409342,
+      "job": 156910801396,
+      "task": "matplotlib__matplotlib-14623",
+      "status": "Command timed out",
+      "turns": null,
+      "reward": null
+    },
+    {
+      "agent": "Shell 2.0",
+      "run": 50840409342,
+      "job": 156910801507,
+      "task": "polyglot_python_pig-latin",
+      "status": "success",
+      "turns": 1,
+      "reward": 0.0
+    },
+    {
+      "agent": "Shell 2.0",
+      "run": 50840673219,
+      "job": 156911702917,
+      "task": "Terminus #54",
+      "status": "success",
+      "turns": 8,
+      "reward": 0.0
+    },
+    {
+      "agent": "Shell 2.0",
+      "run": 50840673219,
+      "job": 156911703563,
+      "task": "Terminus #71",
+      "status": "in_progress",
+      "turns": null,
+      "reward": null
+    },
+    {
+      "agent": "Shell 2.0",
+      "run": 50840673219,
+      "job": 156911703625,
+      "task": "Terminus #53",
+      "status": "operation timed out",
+      "turns": null,
+      "reward": null
+    },
+    {
+      "agent": "Shell 2.0",
+      "run": 50841501850,
+      "job": 156914602426,
+      "task": "Terminus #102",
+      "status": "queued",
+      "turns": null,
+      "reward": null
+    },
+    {
+      "agent": "Shell 2.0",
+      "run": 50841501850,
+      "job": 156914602697,
+      "task": "Terminus #74",
+      "status": "success",
+      "turns": 2,
+      "reward": 0.0
+    },
+    {
+      "agent": "Shell 2.0",
+      "run": 50841501850,
+      "job": 156914602861,
+      "task": "Terminus #100",
+      "status": "queued",
+      "turns": null,
+      "reward": null
+    },
+    {
+      "agent": "Shell 2.0",
+      "run": 50841501850,
+      "job": 156914602887,
+      "task": "Terminus #84",
+      "status": "in_progress",
+      "turns": null,
+      "reward": null
+    },
+    {
+      "agent": "Shell 2.0",
+      "run": 50841501850,
+      "job": 156914602944,
+      "task": "Terminus #76",
+      "status": "success",
+      "turns": 8,
+      "reward": 0.0
+    },
+    {
+      "agent": "Shell 2.0",
+      "run": 50841501850,
+      "job": 156914603007,
+      "task": "Terminus #77",
+      "status": "in_progress",
+      "turns": null,
+      "reward": null
+    },
+    {
+      "agent": "Shell 2.0",
+      "run": 50841501850,
+      "job": 156914603078,
+      "task": "Terminus #89",
+      "status": "in_progress",
+      "turns": null,
+      "reward": null
+    },
+    {
+      "agent": "Shell 2.1",
+      "run": 50841772122,
+      "job": 156915533007,
+      "task": "matplotlib__matplotlib-14623",
+      "status": "in_progress",
+      "turns": null,
+      "reward": null
+    },
+    {
+      "agent": "Shell 2.1",
+      "run": 50841772122,
+      "job": 156915533657,
+      "task": "polyglot_python_pig-latin",
+      "status": "in_progress",
+      "turns": null,
+      "reward": null
+    },
+    {
+      "agent": "Shell 2.2",
+      "run": 50842220434,
+      "job": 156917095464,
+      "task": "react-lead-form",
+      "status": "in_progress",
+      "turns": null,
+      "reward": null
+    },
+    {
+      "agent": "Shell 2.2",
+      "run": 50842220434,
+      "job": 156917096255,
+      "task": "chess-best-move",
+      "status": "in_progress",
+      "turns": null,
+      "reward": null
+    },
+    {
+      "agent": "Shell 2.2",
+      "run": 50842220276,
+      "job": 156917095479,
+      "task": "Terminus #54",
+      "status": "in_progress",
+      "turns": null,
+      "reward": null
+    },
+    {
+      "agent": "Shell 2.2",
+      "run": 50842220276,
+      "job": 156917095949,
+      "task": "Terminus #53",
+      "status": "in_progress",
+      "turns": null,
+      "reward": null
+    },
+    {
+      "agent": "Shell 2.2",
+      "run": 50842220276,
+      "job": 156917096188,
+      "task": "Terminus #71",
+      "status": "in_progress",
+      "turns": null,
+      "reward": null
+    },
+    {
+      "agent": "Source-first",
+      "run": 50843107238,
+      "job": 156920188116,
+      "task": "polyglot_python_pig-latin",
+      "status": "in_progress",
+      "turns": null,
+      "reward": null
+    },
+    {
+      "agent": "Source-first",
+      "run": 50843107238,
+      "job": 156920188692,
+      "task": "polyglot_python_bowling",
+      "status": "in_progress",
+      "turns": null,
+      "reward": null
+    },
+    {
+      "agent": "Source-first",
+      "run": 50843107238,
+      "job": 156920188752,
+      "task": "polyglot_python_dominoes",
+      "status": "in_progress",
+      "turns": null,
+      "reward": null
+    }
+  ]
+}

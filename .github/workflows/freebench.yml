@@ -1,14 +1,11 @@
 name: Free model benchmark
 on:
-  push:
-    branches: [research/shellcode-harbor]
-    paths: ["services/evaluator/freebench/run.py"]
   workflow_dispatch:
     inputs:
       seed:
         type: string
         required: false
-        description: Optional numeric seed to repeat a previous task set
+        description: Optional numeric seed for a paired replay
 permissions:
   contents: read
 jobs:
@@ -24,11 +21,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(github.event_name == 'push' && '[{"size":"7b","mode":"repair"}]' || '[{"size":"1.5b","mode":"plain"},{"size":"7b","mode":"plain"},{"size":"7b","mode":"examples"},{"size":"7b","mode":"repair"}]') }}
+        include:
+          - { size: "1.5b", mode: plain }
+          - { size: "7b", mode: plain }
+          - { size: "7b", mode: examples }
+          - { size: "7b", mode: repair }
     env:
       PROMPT_MODE: ${{ matrix.mode }}
       MODEL_SIZE: ${{ matrix.size }}
-    if: github.event_name != 'push' || needs.seed.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:

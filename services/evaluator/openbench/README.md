@@ -63,3 +63,28 @@ path such as /workspace/answer in the instruction. The container needs Python 3.
 The client writes one temporary answer via the Shellcode tool, then the adapter
 creates the destination exclusively. Existing files cannot be replaced. No model
 commands are executed. Use Terminus 2 for interactive terminal tasks.
+
+## Public coding runs and paired repair
+
+The Shellcode public coding trials workflow uses Harbor and a local 7B Ollama
+model to execute isolated shell turns on selected public registry tasks.
+The focused Python workflow edits an existing single-file Python starter,
+validates the public API and checks applicable visible examples inside the task.
+Only run these agents on disposable, isolated workers with no secrets.
+Generated commands execute inside the Harbor task. No model-supplied text is
+executed by the host. Do not point them at personal workspaces or production.
+
+The Terminus public data workflow pins the public Sivadheeraj5356/terminus-logs
+commit 511b6dc83d88b0e3e1555de269f3c90f296379df. Pilot and extension indices
+are zero-based JSONL positions in that revision. They cover ten reviewed samples.
+The workflow verifies task selection and offline settings and emits aggregate
+trial artifacts. A completed job can receive zero reward. Never infer success
+from the green workflow status. Missing scores must remain missing.
+
+The Free model benchmark includes a paired repair arm. Run
+`python services/evaluator/freebench/paired.py freebench.json` on its artifact.
+The initial candidate is frozen before public feedback. At most one retry uses
+up to three public counterexamples, all disjoint from the hidden input domain.
+Keep the revision only when it improves the public probe count. Grade both on
+the same 100 hidden inputs. Bootstrap intervals resample 16 templates per seed.
+These results describe inference-time repair, with no parameter training.

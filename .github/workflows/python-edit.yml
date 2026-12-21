@@ -1,9 +1,6 @@
 name: Shellcode focused Python trials
 on:
   workflow_dispatch:
-  push:
-    branches: [research/shellcode-harbor]
-    paths: [".github/workflows/python-edit.yml", "services/evaluator/openbench/python_edit.py"]
 permissions:
   contents: read
 jobs:
@@ -14,9 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {suite: "aider/aider-polyglot@1", task: polyglot_python_pig-latin}
-          - {suite: "aider/aider-polyglot@1", task: polyglot_python_bowling}
-          - {suite: "aider/aider-polyglot@1", task: polyglot_python_dominoes}
+          - { suite: "aider/aider-polyglot@1", task: polyglot_python_pig-latin }
+          - { suite: "aider/aider-polyglot@1", task: polyglot_python_bowling }
+          - { suite: "aider/aider-polyglot@1", task: polyglot_python_dominoes }
     steps:
       - uses: actions/checkout@v4
         with:

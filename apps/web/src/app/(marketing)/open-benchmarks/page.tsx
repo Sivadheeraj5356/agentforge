@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import catalog from "../../../../public/open-suites.json";
 import runs from "../../../../public/shellcode-paired.json";
+import evidence from "../../../../public/shellcode-trials.json";
 import phone from "../../../../public/phonebench.json";
 
 const repo = "https://github.com/Sivadheeraj5356/agentforge";
@@ -247,6 +248,85 @@ export default function OpenBenchmarks() {
           <Link className="underline" href="/shellcode-benchmark">
             Six-task archive
           </Link>
+        </div>
+      </section>
+      <section className="space-y-4" id="repair">
+        <h2 className="text-2xl font-semibold">Can a second attempt help?</h2>
+        <p className="text-muted-foreground text-sm">
+          On each fresh batch of 16 expression tasks, the 7B agent could revise a failing answer
+          once. Twelve public probes used larger inputs than any hidden check. Only revisions
+          passing more public probes were accepted. The hidden grader then scored both versions on
+          identical cases.
+        </p>
+        {evidence.repairs.map((r) => (
+          <article className="border-border rounded-xl border p-5" key={r.run}>
+            <a className="font-mono text-xs underline" href={repo + "/actions/runs/" + r.run}>
+              Seed {r.seed} ↗
+            </a>
+            <p className="mt-3 text-xl font-semibold">
+              {r.initially_solved} → {r.finally_solved} solved out of {r.tasks}
+            </p>
+            <p className="mt-1 text-sm">
+              {r.initial} → {r.final} of {r.checks} checks · {r.attempts - r.tasks} retries ·{" "}
+              {r.accepted} accepted
+            </p>
+            <p className="text-muted-foreground mt-2 text-sm">
+              Exploratory 95% interval for the change in check pass rate, resampling task templates
+              within this batch: {r.exploratory_task_bootstrap_95_pp.join(" to ")} percentage
+              points. The two attempts have different inference budgets.
+            </p>
+          </article>
+        ))}
+      </section>
+      <section className="space-y-4" id="trials">
+        <h2 className="text-2xl font-semibold">Shellcode in Harbor</h2>
+        <p className="text-muted-foreground text-sm">
+          Selected public samples with Qwen2.5-Coder 7B. Each row links to a separate attempt. A
+          zero means the verifier awarded no credit. A dash means no valid score was returned. These
+          small samples cannot estimate whole-suite performance.
+        </p>
+        <div className="flex flex-wrap gap-4 text-sm">
+          <a
+            href="https://github.com/Sivadheeraj5356/terminus-logs/tree/511b6dc83d88b0e3e1555de269f3c90f296379df"
+            className="underline"
+          >
+            Terminus catalog · 448 tasks ↗
+          </a>
+          <a href="/shellcode-trials.json" download className="underline">
+            Download trial summary ↓
+          </a>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm tabular-nums">
+            <thead>
+              <tr>
+                <th>Task / run</th>
+                <th>Outcome</th>
+                <th className="text-right">Turns</th>
+                <th className="text-right">Reward</th>
+              </tr>
+            </thead>
+            <tbody>
+              {evidence.trials.map((t) => (
+                <tr key={t.job} className="border-border border-b">
+                  <td className="py-3 pr-3">
+                    <a
+                      className="underline"
+                      href={repo + "/actions/runs/" + t.run + "/job/" + t.job}
+                    >
+                      {t.task} ↗
+                    </a>
+                    <span className="text-muted-foreground block font-mono text-xs">
+                      {t.agent} · {t.run}
+                    </span>
+                  </td>
+                  <td>{t.status === "success" ? "Graded" : t.status.replaceAll("_", " ")}</td>
+                  <td className="text-right">{t.turns ?? "—"}</td>
+                  <td className="text-right">{t.reward ?? "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
       <section className="border-border space-y-3 rounded-xl border p-5">
