@@ -1,4 +1,5 @@
 import Link from "next/link";
+import replay from "../../../../public/shellcode-replay.json";
 import report from "../../../../public/shellcode-benchmark.json";
 
 const names: Record<string, string> = {
@@ -15,6 +16,13 @@ export default function BenchmarkPage() {
   const solved = results.filter((row) => row.byo === 1).length;
   const passed = results.reduce((n, row) => n + row.passed, 0);
   const all = results.length;
+  const second = replay.results.reduce((n, row) => n + row.passed, 0);
+  const changes = results.flatMap((row) => {
+    const next = replay.results.find((r) => r.task === row.task);
+    return next && next.passed !== row.passed
+      ? [{ task: row.task, before: row.passed, after: next.passed }]
+      : [];
+  });
   const cards = [
     ["Tasks solved", solved + " / " + all, "All 100 checks must pass"],
     ["Checks passed", passed + " / " + all * 100, "Partial progress across tasks"],
@@ -63,7 +71,7 @@ export default function BenchmarkPage() {
         ))}
       </div>
       <section className="border-border mt-8 rounded-2xl border p-5">
-        <h2 className="text-lg font-semibold">Hidden checks by task</h2>
+        <h2 className="text-lg font-semibold">First run · hidden checks by task</h2>
         <p className="text-muted-foreground mt-1 text-sm">
           The bar shows case accuracy. A partial bar earns zero binary reward.
         </p>
@@ -75,9 +83,7 @@ export default function BenchmarkPage() {
             >
               <div>
                 <h3 className="font-medium">{names[row.task] ?? row.task}</h3>
-                <p className="text-muted-foreground text-xs">
-                  {row.seconds.toFixed(1)} s including model startup
-                </p>
+                <p className="text-muted-foreground text-xs">{row.seconds.toFixed(1)} s elapsed</p>
               </div>
               <div className="bg-muted h-3 overflow-hidden rounded-full">
                 <div
@@ -91,6 +97,45 @@ export default function BenchmarkPage() {
             </li>
           ))}
         </ul>
+      </section>
+      <section className="border-border bg-card mt-6 rounded-2xl border p-5">
+        <h2 className="text-lg font-semibold">Same tasks, second run</h2>
+        <p className="mt-3 text-2xl font-semibold tabular-nums">
+          {passed} → {second} checks passed
+        </p>
+        <p className="text-muted-foreground mt-2 text-sm">
+          Both runs solved bounded subtraction and clock rollover. The same seed reproduced the
+          inputs. Two partial scores changed despite using the same model and temperature zero.
+        </p>
+        <ul className="my-5 space-y-4">
+          {changes.map((row) => (
+            <li key={row.task}>
+              <div className="flex justify-between gap-2 text-sm">
+                <span>{names[row.task]}</span>
+                <span className="tabular-nums">
+                  {row.before} → {row.after} / 100
+                </span>
+              </div>
+              <div aria-hidden="true" className="bg-muted mt-2 h-2 overflow-hidden rounded-full">
+                <div className="bg-foreground/40 h-full" style={{ width: row.before + "%" }} />
+              </div>
+              <div aria-hidden="true" className="bg-muted mt-1 h-2 overflow-hidden rounded-full">
+                <div className="bg-foreground h-full" style={{ width: row.after + "%" }} />
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-wrap gap-4 text-sm">
+          <a
+            className="underline"
+            href={"https://github.com/Sivadheeraj5356/agentforge/actions/runs/" + replay.run}
+          >
+            View replay ↗
+          </a>
+          <a className="underline" download href="/shellcode-replay.json">
+            Download replay ↓
+          </a>
+        </div>
       </section>
       <section className="mt-8 max-w-3xl space-y-3 text-sm leading-relaxed">
         <h2 className="text-lg font-semibold">What the scores cover</h2>
