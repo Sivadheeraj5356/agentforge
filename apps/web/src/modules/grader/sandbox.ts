@@ -116,6 +116,7 @@ export function graderSandboxEnv(env: NodeJS.ProcessEnv): Record<string, string>
     SUPABASE_SERVICE_ROLE_KEY: serviceRoleKey,
     SANDBOX_PROVIDER: "isolated",
     ALLOW_FAKE: "false",
+    AGENTFORGE_ISOLATED_SHELLCODE: "1",
     AGENTFORGE_EVAL_IMAGE: EVAL_IMAGE,
     AGENTFORGE_FIXTURES_DIR: "/opt/agentforge/fixtures/eval",
     AGENTFORGE_ENVIRONMENTS_DIR: "/opt/agentforge/environments",

@@ -402,3 +402,34 @@ def test_select_sandbox_harbor_retired() -> None:
             allow_fake=False,
         )
 
+
+
+def test_shellcode_isolated_selection(monkeypatch):
+    from evaluator.sandbox.select import select_sandbox
+
+    def select(cmd=None):
+        return select_sandbox(
+            "isolated", fixtures_dir=str(_FIXTURES), harbor_bin="harbor",
+            allow_fake=False, byo_cmd=cmd,
+        )
+
+    monkeypatch.delenv("AGENTFORGE_ISOLATED_SHELLCODE", raising=False)
+    assert select().byo_cmd is None
+    monkeypatch.setenv("AGENTFORGE_ISOLATED_SHELLCODE", "1")
+    assert select().byo_cmd == "/usr/local/bin/bun /opt/shellcode/agent.ts"
+    assert select("custom").byo_cmd == "custom"
+
+
+@pytest.mark.skipif(_SKIP_ISOLATED, reason="docker required")
+def test_shellcode_byo_offline():
+    from evaluator.sandbox.isolated import IsolatedSandbox
+
+    sandbox = IsolatedSandbox(
+        str(_FIXTURES), byo_cmd="/usr/local/bin/bun /opt/shellcode/agent.ts"
+    )
+    trial = sandbox.run_trial(
+        task_key="broken-orders-api", agent_kind="byo", recipe="binary", timeout_seconds=60
+    )
+    assert '"agent":"shellcode-sql-v1"' in trial.log, trial.log[:500]
+    assert trial.reward == 1.0
+    assert not trial.grader_tampered

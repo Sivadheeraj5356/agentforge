@@ -54,6 +54,7 @@ describe("graderSandboxEnv", () => {
     const env = graderSandboxEnv({ ...BASE_ENV } as unknown as NodeJS.ProcessEnv);
     expect(env.SANDBOX_PROVIDER).toBe("isolated");
     expect(env.ALLOW_FAKE).toBe("false");
+    expect(env.AGENTFORGE_ISOLATED_SHELLCODE).toBe("1");
     expect(env.SUPABASE_SERVICE_ROLE_KEY).toBe("service-key");
   });
 
@@ -67,7 +68,7 @@ describe("graderSandboxEnv", () => {
     ).toBe("sk-test");
   });
 
-  it("passes a server-configured BYO command without adding a default", () => {
+  it("keeps the isolated Shellcode fallback separate from explicit BYO commands", () => {
     expect(graderSandboxEnv({ ...BASE_ENV } as unknown as NodeJS.ProcessEnv)).not.toHaveProperty(
       "AGENTFORGE_BYO_CMD",
     );

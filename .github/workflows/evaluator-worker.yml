@@ -21,6 +21,7 @@ jobs:
       SANDBOX_PROVIDER: isolated
       AGENTFORGE_FIXTURES_DIR: ${{ github.workspace }}/fixtures/eval
       AGENTFORGE_ENVIRONMENTS_DIR: ${{ github.workspace }}/environments
+      AGENTFORGE_ISOLATED_SHELLCODE: "1"
       AGENTFORGE_EVAL_IMAGE: agentforge-eval-python:3.12
     steps:
       - uses: actions/checkout@v4

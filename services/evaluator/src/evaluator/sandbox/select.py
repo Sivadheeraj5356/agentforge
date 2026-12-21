@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+
 from evaluator.sandbox.fake import FakeSandbox
 from evaluator.sandbox.harbor import HarborSandbox
 from evaluator.sandbox.isolated import IsolatedSandbox
@@ -56,7 +58,11 @@ def select_sandbox(
             eval_image=eval_image,
             environments_dir=environments_dir,
             work_model=work_model,
-            byo_cmd=byo_cmd,
+            byo_cmd=byo_cmd or (
+                "/usr/local/bin/bun /opt/shellcode/agent.ts"
+                if os.environ.get("AGENTFORGE_ISOLATED_SHELLCODE") == "1"
+                else None
+            ),
         )
     if provider == "work":
         if not environments_dir:

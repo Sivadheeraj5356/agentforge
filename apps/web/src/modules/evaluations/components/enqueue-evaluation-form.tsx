@@ -133,9 +133,10 @@ export function EnqueueEvaluationForm({
         </div>
         <p className="text-muted-foreground text-xs leading-relaxed">
           Next.js only stores the job id. Reference agents need OPENAI_API_KEY or ANTHROPIC_API_KEY
-          on the evaluator. BYO is configured on the worker (AGENTFORGE_BYO_CMD or
-          AGENTFORGE_BYO_HTTP_URL) — the control plane never receives the binary. Hidden tests stay
-          off the agent filesystem. Fake is for catalog fixtures in tests, not untrusted uploads.
+          on the evaluator. Hosted isolated BYO defaults to Shellcode SQL v1, an offline rule-based
+          repair agent developed on the orders task. This is an in-sample baseline. An explicit
+          worker command overrides it. Hidden tests stay off the agent filesystem. Fake is for
+          catalog fixtures in tests, not untrusted uploads.
         </p>
       </form>
       <form action={ablationAction} className="flex flex-col gap-3">
