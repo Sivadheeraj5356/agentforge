@@ -23,7 +23,7 @@ def command(args):
         if args.sample:
             if not suite["sample"]:
                 raise ValueError("No sample selected")
-            cmd += ["-i", suite["sample"]]
+            cmd += ["-i", "*/" + suite["sample"]]
     if args.limit:
         cmd += ["-l", str(args.limit)]
     if args.model:
