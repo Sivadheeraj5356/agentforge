@@ -12,14 +12,7 @@ def signature(source):
     return {n.name for n in ast.parse(source).body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
 
 
-def examples(instruction):
-    pairs = []
-    for line in instruction.splitlines():
-        if "->" in line:
-            matches = re.findall(r'"([a-zA-Z ]+)"',line)
-            if len(matches) >= 2:
-                pairs.append((matches[0],matches[-1]))
-    return pairs
+from visible_examples import examples
 
 
 class PythonEdit(BaseAgent):
@@ -47,8 +40,8 @@ class PythonEdit(BaseAgent):
             fn = next(iter(names))
             tests = [f"assert {fn}({a!r}) == {b!r}, {a!r}" for a,b in examples(instruction)]
         messages = [{"role":"system","content":"Return only complete runnable Python source code, no explanations. Preserve the API and handle all edge cases. Use standard library only. Keep under 540 tokens."},
-                    {"role":"user","content":instruction+"\nStarter file:\n"+source}]
-        for step in range(2):
+                    {"role":"user","content":instruction+"\nStarter file:\n"+source+"\nVerify all these public examples:\n"+"\n".join(tests)}]
+        for step in range(3):
             proc = await asyncio.create_subprocess_exec(
                 "bun", str(Path(__file__).with_name("turn.ts")),
                 stdin=asyncio.subprocess.PIPE,stdout=asyncio.subprocess.PIPE)

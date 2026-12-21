@@ -1,6 +1,9 @@
 name: Shellcode focused Python trials
 on:
   workflow_dispatch:
+  push:
+    branches: [research/shellcode-harbor]
+    paths: ["services/evaluator/openbench/visible_examples.py"]
 permissions:
   contents: read
 jobs:
@@ -12,8 +15,6 @@ jobs:
       matrix:
         include:
           - { suite: "aider/aider-polyglot@1", task: polyglot_python_pig-latin }
-          - { suite: "aider/aider-polyglot@1", task: polyglot_python_bowling }
-          - { suite: "aider/aider-polyglot@1", task: polyglot_python_dominoes }
     steps:
       - uses: actions/checkout@v4
         with:

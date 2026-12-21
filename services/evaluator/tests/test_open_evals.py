@@ -68,3 +68,9 @@ def test_repair_statistics_reject_mismatched_grades():
     report["results"][0]["accepted"] = False
     with pytest.raises(ValueError):
         paired(report)
+
+
+def test_arrow_examples_ignore_explanatory_quotes():
+    parse = module("openbench/visible_examples").examples
+    assert parse('- `"alpha"` -> `"beta"` -> `"gamma"` (starts with `"a"`)') == [("alpha", "gamma")]
+    assert parse('text with "a" and "b"') == []
