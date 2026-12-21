@@ -1,0 +1,47 @@
+name: Free model benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/free-model-benchmark]
+    paths: ['services/evaluator/freebench/**', '.github/workflows/freebench.yml']
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Sivadheeraj5356/shellcode
+          ref: 532b2a24bda913bce55985376f47ed3266204da1
+          path: client
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.14
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare CPU inference and offline grader
+        run: |
+          docker run -d --name local-model -p 127.0.0.1:11434:11434 ollama/ollama
+          curl -fsS --retry 10 --retry-connrefused http://127.0.0.1:11434/api/version
+          docker exec local-model ollama pull qwen2.5-coder:1.5b > /tmp/model-pull.log 2>&1 || { tail -c 300 /tmp/model-pull.log; exit 1; }
+          docker exec local-model ollama list
+          docker pull python:3.12-slim
+          cp services/evaluator/freebench/agent.ts client/bench.ts
+      - name: Shellcode inference and AgentForge grading
+        env:
+          PYTHONPATH: services/evaluator/src
+          AGENTFORGE_EVAL_IMAGE: python:3.12-slim
+          SHELLCODE_ENTRY: client/bench.ts
+        run: python services/evaluator/freebench/run.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: freebench
+          path: freebench.json
+          if-no-files-found: error
