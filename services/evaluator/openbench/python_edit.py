@@ -6,13 +6,11 @@ import json
 from pathlib import Path
 import re
 from harbor.agents.base import BaseAgent
+from visible_examples import examples
 
 
 def signature(source):
     return {n.name for n in ast.parse(source).body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
-
-
-from visible_examples import examples
 
 
 class PythonEdit(BaseAgent):
@@ -21,7 +19,7 @@ class PythonEdit(BaseAgent):
         return "shellcode-python"
 
     def version(self):
-        return "1.0"
+        return "1.1"
 
     async def setup(self, environment):
         pass
@@ -39,7 +37,7 @@ class PythonEdit(BaseAgent):
         if len(names)==1:
             fn = next(iter(names))
             tests = [f"assert {fn}({a!r}) == {b!r}, {a!r}" for a,b in examples(instruction)]
-        messages = [{"role":"system","content":"Return only complete runnable Python source code, no explanations. Preserve the API and handle all edge cases. Use standard library only. Keep under 540 tokens."},
+        messages = [{"role":"system","content":"Return only complete runnable Python source code, no explanations. Preserve the API. Check edge cases, compound inputs, repeated elements, and rule precedence. Apply the general rules rather than memorizing examples. Use standard library only. Keep under 540 tokens."},
                     {"role":"user","content":instruction+"\nStarter file:\n"+source+"\nVerify all these public examples:\n"+"\n".join(tests)}]
         for step in range(3):
             proc = await asyncio.create_subprocess_exec(

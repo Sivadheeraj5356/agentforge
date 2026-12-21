@@ -74,3 +74,10 @@ def test_arrow_examples_ignore_explanatory_quotes():
     parse = module("openbench/visible_examples").examples
     assert parse('- `"alpha"` -> `"beta"` -> `"gamma"` (starts with `"a"`)') == [("alpha", "gamma")]
     assert parse('text with "a" and "b"') == []
+
+
+def test_public_example_composition_requires_independent_words():
+    parse = module("openbench/visible_examples").examples
+    examples = '- "a" -> "b"\n- "c" -> "d"\n- "e" -> "f"'
+    assert len(parse(examples)) == 3
+    assert parse("Transform each word\n"+examples)[-1] == ("e a e e","f b f f")
