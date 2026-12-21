@@ -29,6 +29,7 @@ const STATIC_ALLOW_DOMAINS = [
   "objects.githubusercontent.com",
   "auth.docker.io",
   "registry-1.docker.io",
+  "production.cloudfront.docker.com",
   "production.cloudflare.docker.com",
   "docker-images-prod.s3.dualstack.us-east-1.amazonaws.com",
   "archive.ubuntu.com",

@@ -44,6 +44,7 @@ describe("graderAllowDomains", () => {
     expect(domains).toContain("mzkievjmtexqduqxhmcm.supabase.co");
     expect(domains).toContain("pypi.org");
     expect(domains).toContain("registry-1.docker.io");
+    expect(domains).toContain("production.cloudfront.docker.com");
     expect(domains.some((d) => d === "*")).toBe(false);
   });
 });
