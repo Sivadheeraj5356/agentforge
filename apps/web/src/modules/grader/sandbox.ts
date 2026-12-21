@@ -48,9 +48,12 @@ export function graderAllowDomains(supabaseUrl: string): string[] {
 }
 
 const BOOTSTRAP_LINES = [
-  "exec 3>/tmp/grader-stage",
+  "original_mask=$(umask)",
   "umask 077",
+  "exec 3>/tmp/grader-stage",
   "exec >/tmp/boot.log 2>&1",
+  "touch /tmp/dockerd.log /tmp/import.log /tmp/w.out",
+  'umask "$original_mask"',
   "echo packages >&3",
   "set -euo pipefail",
   "trap 'echo failed >&3' ERR",
