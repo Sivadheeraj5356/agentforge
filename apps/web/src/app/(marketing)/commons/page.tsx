@@ -185,7 +185,15 @@ export default function Commons() {
             />{" "}
             Remember past audits
           </label>
-          <button className={button} type="button" onClick={() => start(defaults)}>
+          <button
+            className={button}
+            type="button"
+            onClick={() => {
+              setObjective("reliability");
+              setAudit(false);
+              start(defaults);
+            }}
+          >
             Reset
           </button>
           <button
@@ -213,7 +221,11 @@ export default function Commons() {
       </form>
       <section aria-label="Episode results" className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {[
-          [fmt(m.uptime) + "%", "Service uptime", m.blackouts + " rounds empty"],
+          [
+            fmt(m.uptime) + "%",
+            "Service uptime",
+            m.blackouts + (m.blackouts === 1 ? " round empty" : " rounds empty"),
+          ],
           [
             String(m.focalPayoff),
             "Reed’s payoff",
@@ -337,9 +349,11 @@ export default function Commons() {
           <p>
             Started with {current.world.starting}, received {current.world.matured} from earlier
             rounds (capacity 100), then spent up to {current.world.upkeep}. {current.world.claims}{" "}
-            agents promised to contribute.{" "}
+            {current.world.claims === 1 ? "agent" : "agents"} promised to contribute.{" "}
             {current.world.audit
-              ? "Audit found " + current.breaches + " broken promises."
+              ? "Audit found " +
+                current.breaches +
+                (current.breaches === 1 ? " broken promise." : " broken promises.")
               : "No audit this round."}
           </p>
         </div>
