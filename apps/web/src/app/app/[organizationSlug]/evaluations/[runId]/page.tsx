@@ -133,6 +133,9 @@ export default async function EvaluationRunPage({
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-semibold">Reward integrity</h2>
+            <Link href="/commons" className="text-sm underline">
+              Long-horizon replay
+            </Link>
             <Link href="/reward-lab" className="text-sm underline underline-offset-4">
               Explore reward trade-offs
             </Link>

@@ -7,6 +7,10 @@ export const LONG_HORIZON_SECTION: DocsSection = {
   summary:
     "A long-horizon task cannot finish in a single tool call. Multi-agent means planner, coder, tester, and reviewer run in order, then the hidden grader.",
   blocks: [
+    heading("commons-lab", "Commons Lab"),
+    paragraph(
+      "Open /commons to run 30–1,000 simultaneous rounds with four agents sharing one reserve. Compare policies under matched costs, stress and audits. The outer loop selects among scripted policies on 12 seeds and evaluates the winner on 12 separate seeds. Replay an individual round or export aggregate events and a separate evaluator trace. Use services/evaluator/commons for an external policy.",
+    ),
     paragraph(
       "A long-horizon task is one the agent cannot finish in a single tool call. It has to investigate, change the world, check what actually changed, and still pass hidden stages it cannot see. Multi-agent means the evaluator runs four roles in order — planner, coder, tester, reviewer — then the hidden grader. Hidden tests stay off the agent filesystem either way.",
     ),

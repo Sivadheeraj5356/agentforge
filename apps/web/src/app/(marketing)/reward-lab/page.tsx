@@ -49,6 +49,9 @@ export default function RewardLab() {
         Can a policy earn a better score while getting worse at the task? Change the incentive and
         compare familiar examples with cases the optimizer never sees.
       </p>
+      <Link href="/commons" className="mr-5 mt-4 inline-block text-sm underline">
+        Explore long-horizon cooperation →
+      </Link>
       <Link href="/shellcode-benchmark" className="mt-4 inline-block text-sm underline">
         View the Shellcode × Qwen benchmark →
       </Link>

@@ -45,10 +45,13 @@ export function SiteChrome({
             AgentForge
           </Link>
           <nav aria-label="Site" className="flex flex-wrap items-center justify-end gap-3 sm:gap-4">
-            <Link href="/reward-lab" className={headerLinkClass}>
+            <Link href="/commons" className={headerLinkClass}>
+              Commons Lab
+            </Link>
+            <Link href="/reward-lab" className={cn(headerLinkClass, "hidden md:inline")}>
               Reward lab
             </Link>
-            <Link href="/docs" className={headerLinkClass}>
+            <Link href="/docs" className={cn(headerLinkClass, "hidden sm:inline")}>
               Docs
             </Link>
             <ThemeToggle className="w-36 shrink-0 sm:w-40" />
