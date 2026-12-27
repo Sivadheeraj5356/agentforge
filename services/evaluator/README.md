@@ -84,3 +84,5 @@ Import a gitignored Terminal Bench 2 checkout (do not commit licensed dumps). If
 set TB_FIXTURES_DIR=D:\ai-saas\vortex\.data\benchmarks\terminal-bench-2
 python -m evaluator import-tasks --write
 ```
+
+[Loop, TeamworkBench, workflow replay and paired comparisons](research/README.md)
