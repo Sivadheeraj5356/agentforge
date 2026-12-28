@@ -1,3 +1,4 @@
+import { gradedReward } from "../server/trial-summary";
 import type { ReactElement } from "react";
 import Link from "next/link";
 
@@ -8,17 +9,7 @@ import {
 } from "@/modules/evaluations/server/task-evaluations";
 import type { TrialView } from "@/modules/evaluations/server/trials";
 
-const SECTIONS = [
-  "overview",
-  "oracle",
-  "nop",
-  "agents",
-  "trials",
-  "verifier",
-  "artifacts",
-] as const;
-
-type Section = (typeof SECTIONS)[number];
+type Section = "overview" | "oracle" | "nop" | "agents" | "trials" | "verifier" | "artifacts";
 
 function agentKindOf(run: EvaluationRunListItem): string {
   const config = run.evaluator_configuration;
@@ -69,7 +60,7 @@ export function TaskEvaluationDashboard({
   const comparison = modelComparisonFromRuns(runs, trialsByRunId);
 
   return (
-    <section aria-labelledby="eval-dashboard-heading" className="flex flex-col gap-4">
+    <section aria-labelledby="eval-dashboard-heading" className="flex min-w-0 flex-col gap-4">
       <h2 id="eval-dashboard-heading" className="text-lg font-semibold tracking-tight">
         Evaluation
       </h2>
@@ -98,38 +89,70 @@ export function TaskEvaluationDashboard({
       {active === "overview" ? (
         <div className="flex flex-col gap-3">
           <p className="text-muted-foreground text-sm">
-            Oracle fail ≠ agent fail. NOP pass means the verifier is not intact. Timeouts are
-            infrastructure, not model scores. Cost and tokens stay empty until the evaluator records
-            them.
+            Scores are withheld for runs with ungraded attempts. Latency averages timed measurements
+            on graded trials. Cost and token totals require complete usage records.
           </p>
           {comparison.length > 0 ? (
-            <table className="w-full text-left text-sm">
-              <caption className="sr-only">Model comparison from evaluation_results</caption>
-              <thead>
-                <tr className="text-muted-foreground border-b">
-                  <th className="py-2 font-medium">Snapshot</th>
-                  <th className="py-2 font-medium">Agent</th>
-                  <th className="py-2 font-medium">pass@1</th>
-                  <th className="py-2 font-medium">mean reward</th>
-                  <th className="py-2 font-medium">latency</th>
-                  <th className="py-2 font-medium">cost</th>
-                </tr>
-              </thead>
-              <tbody>
-                {comparison.map((row) => (
-                  <tr key={`${row.agentName}-${row.modelSnapshot}`} className="border-b">
-                    <td className="py-2 font-mono text-xs">{row.modelSnapshot}</td>
-                    <td className="py-2">{row.agentName}</td>
-                    <td className="py-2">{formatScore(row.passAt1)}</td>
-                    <td className="py-2">{formatScore(row.meanReward)}</td>
-                    <td className="py-2">
-                      {row.meanLatencyMs === null ? "—" : `${Math.round(row.meanLatencyMs)} ms`}
-                    </td>
-                    <td className="py-2">—</td>
+            <div
+              className="border-border overflow-x-auto rounded-md border"
+              role="region"
+              aria-label="Run comparison"
+              tabIndex={0}
+            >
+              <table className="w-full min-w-[900px] text-left text-sm tabular-nums [&_td]:px-3 [&_th]:px-3">
+                <caption className="sr-only">Model comparison by run</caption>
+                <thead>
+                  <tr className="text-muted-foreground border-b">
+                    <th className="py-2 font-medium">Run</th>
+                    <th className="py-2 font-medium">Graded</th>
+                    <th className="py-2 font-medium">Snapshot</th>
+                    <th className="py-2 font-medium">Agent</th>
+                    <th className="py-2 font-medium">pass@1</th>
+                    <th className="py-2 font-medium">mean reward</th>
+                    <th className="py-2 font-medium">latency</th>
+                    <th className="py-2 font-medium">USD</th>
+                    <th className="py-2 font-medium">Tokens</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {comparison.map((row) => (
+                    <tr key={row.runId} className="border-b">
+                      <td className="py-2">
+                        <Link
+                          className="underline"
+                          href={`/app/${organizationSlug}/evaluations/${row.runId}`}
+                        >
+                          #{row.runNumber}
+                        </Link>
+                      </td>
+                      <td className="py-2">
+                        {row.attempts ? `${row.graded}/${row.attempts}` : "—"}
+                        {row.timeouts > 0 && (
+                          <span className="block text-xs">{row.timeouts} timed out</span>
+                        )}
+                      </td>
+                      <td className="py-2 font-mono text-xs">{row.modelSnapshot}</td>
+                      <td className="py-2">{row.agentName}</td>
+                      <td className="py-2">{formatScore(row.passAt1)}</td>
+                      <td className="py-2">{formatScore(row.meanReward)}</td>
+                      <td className="py-2">
+                        {row.meanLatencyMs === null ? "—" : `${Math.round(row.meanLatencyMs)} ms`}
+                      </td>
+                      <td className="py-2">
+                        {row.costUsd === null
+                          ? "—"
+                          : row.costUsd > 0 && row.costUsd < 0.0001
+                            ? "<0.0001"
+                            : row.costUsd.toFixed(4)}
+                      </td>
+                      <td className="py-2">
+                        {row.tokens === null ? "—" : row.tokens.toLocaleString("en-US")}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           ) : (
             <p className="text-muted-foreground text-sm">
               No scores yet. The worker writes pass@k after it grades a trial.
@@ -151,7 +174,9 @@ export function TaskEvaluationDashboard({
                   >
                     run {run.run_number}
                   </Link>{" "}
-                  · {run.status} · pass@1 {formatScore(run.passAt1)} · {classifyFailure(run, trial)}
+                  · {run.status} · pass@1{" "}
+                  {formatScore(comparison.find((row) => row.runId === run.id)?.passAt1 ?? null)} ·
+                  First attempt · {classifyFailure(run, trial)}
                 </li>
               );
             },
@@ -165,8 +190,7 @@ export function TaskEvaluationDashboard({
             (trialsByRunId.get(run.id) ?? []).map((trial) => (
               <li key={trial.id} className="border-border rounded-md border px-3 py-2 text-sm">
                 run {run.run_number} attempt {trial.attempt_index} · reward{" "}
-                {formatScore(trial.reward === null ? null : Number(trial.reward))} ·{" "}
-                {classifyFailure(run, trial)}
+                {formatScore(gradedReward(trial))} · {classifyFailure(run, trial)}
               </li>
             )),
           )}

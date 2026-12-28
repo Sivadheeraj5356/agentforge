@@ -1,3 +1,4 @@
+import { gradedReward } from "./trial-summary";
 import type { Database, Json } from "@agentforge/contracts";
 
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -99,10 +100,10 @@ export async function listTrialMatrix(
   const buckets = new Map<string, { rewards: number[]; agentName: string; taskKey: string }>();
   for (const trial of trials) {
     const run = runById.get(trial.evaluation_run_id);
-    if (!run || run.agentName === null || run.taskKey === null || trial.reward === null) {
+    if (!run || run.agentName === null || run.taskKey === null || gradedReward(trial) === null) {
       continue;
     }
-    const key = `${run.agentName}::${run.taskKey}`;
+    const key = JSON.stringify([run.agentName, run.taskKey]);
     const bucket = buckets.get(key) ?? {
       rewards: [],
       agentName: run.agentName,
