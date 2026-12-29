@@ -2,9 +2,19 @@
 
 [![CI](https://github.com/Sivadheeraj5356/agentforge/actions/workflows/ci.yml/badge.svg)](https://github.com/Sivadheeraj5356/agentforge/actions/workflows/ci.yml)
 
-**Private agent bench and grader.** You queue a trial. The evaluator writes the score. Chat traces are not evidence.
+Evaluate coding agents on versioned tasks with hidden graders. Compare outcomes across trials and inspect the evidence behind each score.
 
-AgentForge is evaluation infrastructure for coding and work agents: immutable task versions, hidden graders, staged rewards, and a split **control plane** (Next.js) / **execution plane** (Python worker + Docker). The product is the bench itself — not Terminus-2, not Terminal-Bench, and not a Fable 5 leaderboard.
+[Open AgentForge](https://agentforge-omega-khaki.vercel.app/) · [First steps](#first-steps) · [Contributing](#contributing)
+
+## First steps
+
+### Run a baseline
+
+Use [the evaluator guide](services/evaluator/README.md) to run the oracle and no-op agents before connecting a custom policy.
+
+### Interpret a run
+
+Check trial coverage and timeouts before comparing rewards. Missing grades stay separate from zero. A blank usage total means telemetry was incomplete.
 
 ## What this is
 
@@ -328,3 +338,7 @@ a model. There is no deployment. Only synthetic prompts are sampled.
 Read paired.json for paired wins, losses and accuracy change in percentage points.
 Truncated answers count as misses. The unit tests use simulated predictions.
 Agent audit scoring requires the exact label. The final prompts paraphrase replay and reward evidence.
+
+## Contributing
+
+Include a minimal reproduction, expected behavior and the checks you ran. Use synthetic inputs and remove credentials from examples. For changes to the workflow above, show the result before and after the change.
